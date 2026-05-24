@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yao Technology – Data Migration Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0186B0;
+            --primary-hover: #027FA7;
+            --teal: #09B5B5;
+            --purple: #A363D5;
+            --coral: #E49060;
+            --pink: #E4607B;
+            --dark: #0D394D;
+            --menu: #646D76;
+            --text-secondary: #919EAB;
+            --icons: #A4AFB9;
+            --border: #E1E5EF;
+            --steps: #D8E4E4;
+            --light-bg: #EBF2F3;
+            --row-bg: #F7F9F9;
+            --page-bg: #FCFDFF;
+            --standard-bg: #F3F7F8;
+            --thumb-bg: #ECFBFC;
+            --white: #FFFFFF;
+            --shadow-card: 0px 8px 25px rgba(79, 140, 172, 0.15);
+            --shadow-btn: 0px 8px 16px rgba(11, 132, 197, 0.24);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--page-bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 2.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 12px rgba(13, 57, 77, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo-wrap svg { display: block; height: 36px; width: auto; }
+
+        .header-tagline {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        nav { display: flex; gap: 1.5rem; align-items: center; }
+
+        nav a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--menu);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        /* ─── HERO ─── */
+        .hero {
+            background: linear-gradient(160deg, var(--dark) 0%, #0f4d66 55%, #0186B0 100%);
+            padding: 6rem 2.5rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 50%, rgba(9,181,181,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 80% 30%, rgba(1,134,176,0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(9,181,181,0.15);
+            border: 1px solid rgba(9,181,181,0.35);
+            border-radius: 100px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 400;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--teal);
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            color: rgba(255,255,255,0.72);
+            max-width: 640px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.75;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-btn);
+            text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+        /* ─── SECTION SHELL ─── */
+        .section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2.5rem;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 400;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 620px;
+            line-height: 1.75;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        /* ─── PROCESS SECTION ─── */
+        .process-section {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(1,134,176,0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .process-section .section-label { color: var(--teal); }
+        .process-section .section-title { color: #fff; }
+        .process-section .section-sub { color: rgba(255,255,255,0.6); }
+
+        /* Timeline */
+        .process-timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 1rem;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 38px;
+            left: calc(12.5% + 16px);
+            right: calc(12.5% + 16px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--teal), var(--primary));
+            opacity: 0.4;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.25rem 0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .process-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .process-step:nth-child(1) { transition-delay: 0.1s; }
+        .process-step:nth-child(2) { transition-delay: 0.25s; }
+        .process-step:nth-child(3) { transition-delay: 0.4s; }
+        .process-step:nth-child(4) { transition-delay: 0.55s; }
+
+        .step-circle {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            flex-shrink: 0;
+            font-size: 28px;
+            border: 2px solid rgba(255,255,255,0.12);
+        }
+
+        .step-circle.phase-1 { background: rgba(9,181,181,0.15); border-color: rgba(9,181,181,0.35); }
+        .step-circle.phase-2 { background: rgba(1,134,176,0.15); border-color: rgba(1,134,176,0.35); }
+        .step-circle.phase-3 { background: rgba(163,99,213,0.15); border-color: rgba(163,99,213,0.35); }
+        .step-circle.phase-4 { background: rgba(228,144,96,0.15); border-color: rgba(228,144,96,0.35); }
+
+        .step-number {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .phase-1 .step-number { background: var(--teal); }
+        .phase-2 .step-number { background: var(--primary); }
+        .phase-3 .step-number { background: var(--purple); }
+        .phase-4 .step-number { background: var(--coral); }
+
+        .step-phase-tag {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 100px;
+            margin-bottom: 0.6rem;
+        }
+
+        .phase-1 .step-phase-tag { color: var(--teal); background: rgba(9,181,181,0.12); }
+        .phase-2 .step-phase-tag { color: #79C7D8; background: rgba(1,134,176,0.12); }
+        .phase-3 .step-phase-tag { color: #C49BE8; background: rgba(163,99,213,0.12); }
+        .phase-4 .step-phase-tag { color: var(--coral); background: rgba(228,144,96,0.12); }
+
+        .step-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.65;
+        }
+
+        .step-bullets {
+            list-style: none;
+            margin-top: 1rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .step-bullets li {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            padding-left: 1.25rem;
+            margin-bottom: 0.4rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .step-bullets li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .process-step.phase-1 .step-bullets li::before { background: var(--teal); }
+        .process-step.phase-2 .step-bullets li::before { background: #79C7D8; }
+        .process-step.phase-3 .step-bullets li::before { background: #C49BE8; }
+        .process-step.phase-4 .step-bullets li::before { background: var(--coral); }
+
+        /* ─── TIERS SECTION ─── */
+        .tiers-section {
+            background: var(--standard-bg);
+        }
+
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .tier-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        .tier-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tier-card:nth-child(1) { transition: opacity 0.5s 0.1s ease, transform 0.5s 0.1s ease, box-shadow 0.25s, border-color 0.25s; }
+        .tier-card:nth-child(2) { transition: opacity 0.5s 0.2s ease, transform 0.5s 0.2s ease, box-shadow 0.25s, border-color 0.25s; }
+        .tier-card:nth-child(3) { transition: opacity 0.5s 0.3s ease, transform 0.5s 0.3s ease, box-shadow 0.25s, border-color 0.25s; }
+        .tier-card:nth-child(4) { transition: opacity 0.5s 0.4s ease, transform 0.5s 0.4s ease, box-shadow 0.25s, border-color 0.25s; }
+
+        .tier-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .tier-card.small::before   { background: var(--teal); }
+        .tier-card.standard::before { background: var(--primary); }
+        .tier-card.plus::before    { background: var(--purple); }
+        .tier-card.large::before   { background: var(--coral); }
+
+        .tier-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(13,57,77,0.12);
+        }
+
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .badge-teal   { background: var(--thumb-bg); color: var(--teal); }
+        .badge-blue   { background: rgba(1,134,176,0.1); color: var(--primary); }
+        .badge-purple { background: #F9F1FC; color: var(--purple); }
+        .badge-coral  { background: #FFF5ED; color: var(--coral); }
+
+        .tier-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .tier-card.small   .tier-name { color: var(--teal); }
+        .tier-card.standard .tier-name { color: var(--primary); }
+        .tier-card.plus    .tier-name { color: var(--purple); }
+        .tier-card.large   .tier-name { color: var(--coral); }
+
+        .tier-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Financial History */
+        .financial-history {
+            border-radius: 6px;
+            padding: 0.875rem 1rem;
+            margin-bottom: 1.25rem;
+            border-left: 3px solid;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tier-card.small   .financial-history { background: var(--thumb-bg); border-left-color: var(--teal); }
+        .tier-card.standard .financial-history { background: rgba(1,134,176,0.07); border-left-color: var(--primary); }
+        .tier-card.plus    .financial-history { background: #F9F1FC; border-left-color: var(--purple); }
+        .tier-card.large   .financial-history { background: #FFF5ED; border-left-color: var(--coral); }
+
+        .financial-icon { font-size: 18px; flex-shrink: 0; }
+
+        .financial-text {}
+
+        .financial-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .financial-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .tier-card.small   .financial-value { color: var(--teal); }
+        .tier-card.standard .financial-value { color: var(--primary); }
+        .tier-card.plus    .financial-value { color: var(--purple); }
+        .tier-card.large   .financial-value { color: var(--coral); }
+
+        /* Complexity Bar */
+        .complexity-section {
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .complexity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+        }
+
+        .complexity-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .complexity-level {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .tier-card.small   .complexity-level { color: var(--teal); }
+        .tier-card.standard .complexity-level { color: var(--primary); }
+        .tier-card.plus    .complexity-level { color: var(--purple); }
+        .tier-card.large   .complexity-level { color: var(--coral); }
+
+        .complexity-bar {
+            height: 5px;
+            background: var(--light-bg);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .complexity-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+            width: 0;
+        }
+
+        .tier-card.small   .complexity-fill { width: 20%; background: linear-gradient(90deg, var(--teal), rgba(9,181,181,0.5)); }
+        .tier-card.standard .complexity-fill { width: 45%; background: linear-gradient(90deg, var(--primary), rgba(1,134,176,0.5)); }
+        .tier-card.plus    .complexity-fill { width: 70%; background: linear-gradient(90deg, var(--purple), rgba(163,99,213,0.5)); }
+        .tier-card.large   .complexity-fill { width: 95%; background: linear-gradient(90deg, var(--coral), rgba(228,144,96,0.5)); }
+
+        /* Includes */
+        .includes-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--dark);
+            margin-bottom: 0.875rem;
+        }
+
+        .includes-list {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .includes-list li {
+            font-size: 13px;
+            color: var(--menu);
+            padding-left: 1.25rem;
+            margin-bottom: 0.625rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .includes-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .tier-card.small   .includes-list li::before { color: var(--teal); }
+        .tier-card.standard .includes-list li::before { color: var(--primary); }
+        .tier-card.plus    .includes-list li::before { color: var(--purple); }
+        .tier-card.large   .includes-list li::before { color: var(--coral); }
+
+        .includes-list li.highlight {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ─── CLIENT OBLIGATIONS ─── */
+        .obligations-section {
+            background: var(--white);
+        }
+
+        .obligations-intro {
+            background: linear-gradient(135deg, var(--dark) 0%, #0f4d66 100%);
+            border-radius: 8px;
+            padding: 2.5rem 3rem;
+            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .obligations-intro::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(9,181,181,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .obligations-intro-title {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            color: #fff;
+            line-height: 1.25;
+            margin-bottom: 0.875rem;
+        }
+
+        .obligations-intro-text {
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.75;
+        }
+
+        .obligations-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-block {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-block .stat-icon { font-size: 24px; margin-bottom: 0.5rem; }
+
+        .stat-block .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        /* Accordion */
+        .accordion-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+        .accordion-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(13,57,77,0.04);
+            transition: box-shadow 0.2s;
+        }
+
+        .accordion-item:hover { box-shadow: var(--shadow-card); }
+
+        .accordion-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .accordion-icon-wrap {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .accordion-trigger-text { flex-grow: 1; }
+
+        .accordion-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .accordion-summary {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .accordion-chevron {
+            width: 20px;
+            height: 20px;
+            color: var(--icons);
+            flex-shrink: 0;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-item.open .accordion-body { max-height: 800px; }
+
+        .accordion-content {
+            padding: 0 1.5rem 1.5rem 4rem;
+            font-size: 14px;
+            color: var(--menu);
+            line-height: 1.75;
+        }
+
+        .accordion-content p { margin-bottom: 1rem; }
+        .accordion-content p:last-child { margin-bottom: 0; }
+
+        .accordion-content ul {
+            list-style: none;
+            margin: 0.75rem 0;
+        }
+
+        .accordion-content ul li {
+            padding-left: 1.25rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+            font-size: 13px;
+            color: var(--menu);
+            line-height: 1.6;
+        }
+
+        .accordion-content ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .accordion-content .callout {
+            background: var(--light-bg);
+            border-left: 3px solid var(--teal);
+            border-radius: 0 6px 6px 0;
+            padding: 0.875rem 1rem;
+            margin-top: 1rem;
+            font-size: 13px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* ─── CTA SECTION ─── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #0f4d66 60%, #0186B0 100%);
+            text-align: center;
+            padding: 5rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(9,181,181,0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section .section-label { color: var(--teal); position: relative; }
+
+        .cta-title {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 400;
+            color: #fff;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta-sub {
+            font-size: 16px;
+            color: rgba(255,255,255,0.65);
+            max-width: 560px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.75;
+            position: relative;
+        }
+
+        .cta-contacts {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .contact-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .contact-chip:hover {
+            background: rgba(255,255,255,0.18);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--dark);
+            padding: 2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo svg { height: 28px; width: auto; }
+
+        .footer-text {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .footer-text a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        .footer-text a:hover { color: var(--teal); }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-kicker { animation: fadeDown 0.6s ease-out 0.1s both; }
+        .hero h1     { animation: fadeDown 0.7s ease-out 0.2s both; }
+        .hero-sub    { animation: fadeDown 0.7s ease-out 0.35s both; }
+        .hero-actions { animation: fadeDown 0.6s ease-out 0.5s both; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .tiers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-timeline {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            .process-timeline::before { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 3.5rem 1.5rem; }
+            .tiers-grid { grid-template-columns: 1fr; }
+            .process-timeline { grid-template-columns: 1fr; }
+            .obligations-intro {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+            nav { display: none; }
+            header { padding: 1.25rem 1.5rem; }
+            .hero { padding: 4rem 1.5rem 3.5rem; }
+            .accordion-content { padding-left: 1.5rem; }
+        }
+
+        @media print {
+            header { position: relative; }
+            .tier-card { page-break-inside: avoid; }
+            .accordion-body { max-height: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header>
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <!-- Light background logo SVG inlined -->
+                <svg width="160" height="56" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <defs>
+                        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" id="yao-icon"></path>
+                        <linearGradient x1="15.12%" y1="65.13%" x2="84.94%" y2="0.94%" id="yao-grad">
+                            <stop stop-color="#00889D" offset="0%"></stop>
+                            <stop stop-color="#56BDB9" offset="100%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(0.379, 0.302)">
+                        <g transform="translate(71.01, 10.474)" fill="#122F3B">
+                            <path d="M13.5,36.991 C12.023,37.963 9.971,38.449 7.343,38.449 C6.55,38.449 5.768,38.422 4.994,38.368 C4.219,38.313 3.436,38.251 2.645,38.178 L2.645,31.86 C3.365,31.932 4.103,32.004 4.859,32.077 C5.615,32.148 6.371,32.166 7.127,32.131 C8.134,32.022 8.883,31.626 9.368,30.942 C9.854,30.259 10.098,29.503 10.098,28.675 C10.098,28.063 9.989,27.486 9.773,26.947 L0,0.757 L8.153,0.757 L14.472,19.873 L14.579,19.873 L20.682,0.757 L28.619,0.757 L16.955,32.131 C16.127,34.398 14.976,36.018 13.5,36.991"/>
+                            <path d="M47.599,15.012 C47.276,15.301 46.87,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.26,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.07,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.07,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.03,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.24,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.02,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.12,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+                            <path d="M67.335,18.009 C67.551,19.071 67.92,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.91,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.91,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.92,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.51,1.755 83.03,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.03,26.686 81.51,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+                        </g>
+                        <use xlink:href="#yao-icon" fill="url(#yao-grad)"/>
+                    </g>
+                </svg>
+            </div>
+            <span class="header-tagline">Data Migration Services</span>
+            <nav>
+                <a href="#process">How It Works</a>
+                <a href="#tiers">Migration Tiers</a>
+                <a href="#obligations">Your Role</a>
+                <a href="#contact" class="btn-primary" style="padding: 8px 18px; font-size: 13px;">Get in Touch</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+        <div style="max-width:800px; margin:0 auto;">
+            <div class="hero-kicker">⚖️ Legal Practice Management Migration</div>
+            <h1>Move your practice data<br><em>with confidence</em></h1>
+            <p class="hero-sub">Yao Technology's structured migration service transfers your complete practice history — matters, financials, documents, and client records — from your legacy PMS into Yao Mind, accurately and on time.</p>
+            <div class="hero-actions">
+                <a href="#tiers" class="btn-primary">View Migration Tiers ↓</a>
+                <a href="#process" class="btn-outline">How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── HOW IT WORKS ─── -->
+    <div class="process-section" id="process">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-label">Migration Lifecycle</div>
+                <h2 class="section-title">Four phases. One seamless transition.</h2>
+                <p class="section-sub">Every migration follows a structured four-phase delivery model. No shortcuts. No guesswork. Each phase builds on the last, with client validation built in at every stage.</p>
+            </div>
+
+            <div class="process-timeline" id="processTimeline">
+
+                <div class="process-step phase-1">
+                    <div class="step-circle phase-1">
+                        🔍
+                        <span class="step-number">1</span>
+                    </div>
+                    <span class="step-phase-tag">Phase 1</span>
+                    <div class="step-title">Discovery &amp; Scoping</div>
+                    <p class="step-desc">A dedicated sprint to map your source system before a single line of migration script is written.</p>
+                    <ul class="step-bullets">
+                        <li>Source PMS database mapping</li>
+                        <li>Data volume &amp; quality assessment</li>
+                        <li>User count &amp; matter scope</li>
+                        <li>Financial history depth confirmed</li>
+                        <li>Scope document sign-off</li>
+                    </ul>
+                </div>
+
+                <div class="process-step phase-2">
+                    <div class="step-circle phase-2">
+                        💰
+                        <span class="step-number">2</span>
+                    </div>
+                    <span class="step-phase-tag">Phase 2</span>
+                    <div class="step-title">Trial Migration 1</div>
+                    <p class="step-desc">A finances-only migration. Your accounts team validates the numbers before we go further.</p>
+                    <ul class="step-bullets">
+                        <li>All invoices &amp; matter balances</li>
+                        <li>Work in progress &amp; disbursements</li>
+                        <li>Trust account (penny-perfect)</li>
+                        <li>Full financial ledger data</li>
+                        <li>Client review &amp; structured feedback</li>
+                    </ul>
+                </div>
+
+                <div class="process-step phase-3">
+                    <div class="step-circle phase-3">
+                        📁
+                        <span class="step-number">3</span>
+                    </div>
+                    <span class="step-phase-tag">Phase 3</span>
+                    <div class="step-title">Trial Migration 2</div>
+                    <p class="step-desc">Full-scope migration including documents, folders, and custom fields. Target: 95–99% financial accuracy.</p>
+                    <ul class="step-bullets">
+                        <li>All documents &amp; matter folders</li>
+                        <li>Limitation dates &amp; custom fields</li>
+                        <li>Safe custody items</li>
+                        <li>Case-type-specific data</li>
+                        <li>TM1 corrections incorporated</li>
+                    </ul>
+                </div>
+
+                <div class="process-step phase-4">
+                    <div class="step-circle phase-4">
+                        🚀
+                        <span class="step-number">4</span>
+                    </div>
+                    <span class="step-phase-tag">Phase 4</span>
+                    <div class="step-title">Go-Live &amp; Hypercare</div>
+                    <p class="step-desc">A weekend go-live window, followed by an intensive hypercare period — all hands on deck until your team is fully operational.</p>
+                    <ul class="step-bullets">
+                        <li>Friday: system lock &amp; baseline reports</li>
+                        <li>48-hour full migration execution</li>
+                        <li>Monday morning: live on Yao Mind</li>
+                        <li>Hypercare: priority-one support</li>
+                        <li>Handover to standard support</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── MIGRATION TIERS ─── -->
+    <div class="tiers-section" id="tiers">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-label">Service Tiers</div>
+                <h2 class="section-title">Choose the right depth for your firm.</h2>
+                <p class="section-sub">Start with what you need. Our tiers are designed to balance migration speed with data completeness. Pricing is scaled to firm size — contact us for a tailored quote.</p>
+            </div>
+
+            <div class="tiers-grid" id="tiersGrid">
+
+                <!-- Small -->
+                <article class="tier-card small">
+                    <span class="tier-badge badge-teal">⚡ Recommended</span>
+                    <h3 class="tier-name">Small</h3>
+                    <p class="tier-subtitle">Fast &amp; Focused — Active Matters Only</p>
+
+                    <div class="financial-history">
+                        <span class="financial-icon">📊</span>
+                        <div class="financial-text">
+                            <span class="financial-label">Financial History</span>
+                            <div class="financial-value">Current balances only</div>
+                        </div>
+                    </div>
+
+                    <div class="complexity-section">
+                        <div class="complexity-header">
+                            <span class="complexity-label">Implementation Complexity</span>
+                            <span class="complexity-level">Minimal</span>
+                        </div>
+                        <div class="complexity-bar">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="includes-title">What's Included</h4>
+                    <ul class="includes-list">
+                        <li class="highlight">Active matters only — current-state snapshot</li>
+                        <li>Matter details, file number, type &amp; description</li>
+                        <li>Person responsible, opened date, file status</li>
+                        <li>Opening trust balances &amp; current WIP</li>
+                        <li>Unbilled disbursements &amp; recoveries</li>
+                        <li>Basic card details: names, initials, firm info</li>
+                        <li>Current documents: Word &amp; PDF only</li>
+                    </ul>
+                </article>
+
+                <!-- Standard -->
+                <article class="tier-card standard">
+                    <span class="tier-badge badge-blue">★ Most Popular</span>
+                    <h3 class="tier-name">Standard</h3>
+                    <p class="tier-subtitle">Established Practice — 24-Month History</p>
+
+                    <div class="financial-history">
+                        <span class="financial-icon">📊</span>
+                        <div class="financial-text">
+                            <span class="financial-label">Financial History</span>
+                            <div class="financial-value">Last 2 years</div>
+                        </div>
+                    </div>
+
+                    <div class="complexity-section">
+                        <div class="complexity-header">
+                            <span class="complexity-label">Implementation Complexity</span>
+                            <span class="complexity-level">Moderate</span>
+                        </div>
+                        <div class="complexity-bar">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="includes-title">What's Included</h4>
+                    <ul class="includes-list">
+                        <li class="highlight">Everything in Small, plus:</li>
+                        <li>Month-end balances for 24 months</li>
+                        <li>Historical payments (trust &amp; office)</li>
+                        <li>Historical receipts (trust &amp; office)</li>
+                        <li>Historical journals (trust &amp; office)</li>
+                        <li>Complete card details: communications, company &amp; people</li>
+                        <li>All current documents (Word, PDF, images)</li>
+                        <li>Live financials &amp; full operational history</li>
+                    </ul>
+                </article>
+
+                <!-- Standard Plus -->
+                <article class="tier-card plus">
+                    <span class="tier-badge badge-purple">◈ Extended</span>
+                    <h3 class="tier-name">Standard Plus</h3>
+                    <p class="tier-subtitle">Complete Picture — 5-Year History + 7-Year Archive</p>
+
+                    <div class="financial-history">
+                        <span class="financial-icon">📊</span>
+                        <div class="financial-text">
+                            <span class="financial-label">Financial History</span>
+                            <div class="financial-value">Last 5 years</div>
+                        </div>
+                    </div>
+
+                    <div class="complexity-section">
+                        <div class="complexity-header">
+                            <span class="complexity-label">Implementation Complexity</span>
+                            <span class="complexity-level">Substantial</span>
+                        </div>
+                        <div class="complexity-bar">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="includes-title">What's Included</h4>
+                    <ul class="includes-list">
+                        <li class="highlight">Everything in Standard, plus:</li>
+                        <li>Extended financial history: 5 years of balances</li>
+                        <li>Archived matters back 7 years</li>
+                        <li>Archived matter details &amp; file numbers</li>
+                        <li>Complete historical debtors records</li>
+                        <li>Staff &amp; expanded card details</li>
+                        <li>Archived documents (Word &amp; PDF)</li>
+                        <li>Full historical communications &amp; matter lifecycle</li>
+                    </ul>
+                </article>
+
+                <!-- Large -->
+                <article class="tier-card large">
+                    <span class="tier-badge badge-coral">◆ Premium</span>
+                    <h3 class="tier-name">Large</h3>
+                    <p class="tier-subtitle">Complete Legacy Capture — Full Data Hoard</p>
+
+                    <div class="financial-history">
+                        <span class="financial-icon">📊</span>
+                        <div class="financial-text">
+                            <span class="financial-label">Financial History</span>
+                            <div class="financial-value">Complete history</div>
+                        </div>
+                    </div>
+
+                    <div class="complexity-section">
+                        <div class="complexity-header">
+                            <span class="complexity-label">Implementation Complexity</span>
+                            <span class="complexity-level">Intensive</span>
+                        </div>
+                        <div class="complexity-bar">
+                            <div class="complexity-fill"></div>
+                        </div>
+                    </div>
+
+                    <h4 class="includes-title">What's Included</h4>
+                    <ul class="includes-list">
+                        <li class="highlight">Everything in Standard Plus, plus:</li>
+                        <li>Bespoke &amp; custom field mapping (UD fields)</li>
+                        <li>Complex file types: Excel, ZIP, images, raw emails</li>
+                        <li>Expanded communications: full email threads &amp; history</li>
+                        <li>Complete staff &amp; historical card records</li>
+                        <li>All legacy &amp; archived data beyond 7 years</li>
+                        <li>Complex reconciliation &amp; manual data validation</li>
+                        <li>Intensive scoping, implementation, and QA</li>
+                    </ul>
+                </article>
+
+            </div>
+
+            <p style="text-align:center; margin-top:2rem; font-size:13px; color:var(--text-secondary);">
+                Pricing scales by firm size (users &amp; matters). All migrations quoted individually. <a href="#contact" style="color:var(--primary); font-weight:600;">Contact us for a tailored proposal →</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ─── CLIENT OBLIGATIONS ─── -->
+    <div class="obligations-section" id="obligations">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-label">Your Role in the Process</div>
+                <h2 class="section-title">Migration is a partnership.</h2>
+                <p class="section-sub">The most successful migrations share one thing in common: an engaged, prepared client. Here is what we need from you — and why it matters.</p>
+            </div>
+
+            <div class="obligations-intro">
+                <div>
+                    <h3 class="obligations-intro-title">What determines whether a migration goes smoothly?</h3>
+                    <p class="obligations-intro-text">A data migration is not a software installation. It is a full audit, transformation, and validation of everything your firm has accumulated over its operating life. Executives who sign the contract and then step back are the single most common cause of migration failure. Your active participation is not optional — it is essential.</p>
+                </div>
+                <div class="obligations-stats">
+                    <div class="stat-block">
+                        <div class="stat-icon">🔑</div>
+                        <div class="stat-label">Assign a named internal owner with decision-making authority</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-label">Treat your go-live slot as a hard commercial deadline</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-label">Respond to queries within 24–48 hours at every phase</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-label">Run required financial reports accurately and on time</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-list" id="obligationsAccordion">
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:var(--thumb-bg);">👤</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">Assign an empowered internal project owner</span>
+                            <span class="accordion-summary">A single named individual who can make decisions, respond promptly, and protect time for the project throughout.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>A single, named individual within the firm must own the migration on the client side. This is not a role to delegate to a junior staff member or someone already at full capacity.</p>
+                            <p>Your internal project owner must have:</p>
+                            <ul>
+                                <li>Decision-making authority — they can approve data mapping decisions and sign off on trial migration results without escalating every issue</li>
+                                <li>Consistent availability throughout the project, not sporadic engagement</li>
+                                <li>Working knowledge of your existing PMS and its data structures</li>
+                                <li>Internal influence to protect migration time when client work competes for capacity</li>
+                            </ul>
+                            <div class="callout">If a key person is reducing hours during the migration window, a replacement must be identified and fully briefed before they step back.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:rgba(1,134,176,0.08);">🗂️</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">Engage thoroughly in the discovery &amp; scoping phase</span>
+                            <span class="accordion-summary">The foundation of the entire migration. Clients who treat this as a formality consistently create significant downstream rework.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>The discovery phase exists to map your source system before migration scripting begins. Skipping or rushing this phase creates rework that cascades through every subsequent phase.</p>
+                            <ul>
+                                <li>Provide full access to the source system database in a timely manner</li>
+                                <li>Make available a technically qualified internal resource who understands your source system's data structure</li>
+                                <li>Be honest about data quality issues — incomplete records, inconsistent entry practices, legacy data that was never cleaned up</li>
+                                <li>Respond to discovery questions from the migration team within 24–48 hours</li>
+                                <li>Review and sign off on the agreed scope document before migration work commences</li>
+                            </ul>
+                            <div class="callout">If your data is not in the source system in a clean, consistent format, the migration will be harder and slower. The earlier data quality issues are surfaced, the sooner they can be addressed.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:#F9F1FC;">💰</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">Run required financial reports at each phase</span>
+                            <span class="accordion-summary">These reports are the baseline against which migration accuracy is validated. They must be accurate, timely, and run with all users locked out.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>Before each migration phase — and critically before go-live — your accounts team must run a defined set of financial reports. These are the baseline for validation and cannot be rushed or approximated.</p>
+                            <ul>
+                                <li>All matter balances and client balances</li>
+                                <li>Trust account balances — <strong>to the penny</strong></li>
+                                <li>Work in progress totals</li>
+                                <li>Invoice and disbursement ledgers</li>
+                                <li>Client and matter counts</li>
+                            </ul>
+                            <p>Reports must be run at a specific point in time, with all users locked out of the system, so that the data is static. If transactions continue to be posted after the report run, the baseline is invalidated.</p>
+                            <div class="callout">The trust account carries the greatest client concern and scrutiny in every migration. It must reconcile exactly — this is non-negotiable.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:#FFF5ED;">🔎</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">Actively validate trial migrations and provide structured feedback</span>
+                            <span class="accordion-summary">Trial migrations are not passive deliveries — they require your accounts team to review outputs and submit specific, documented discrepancies.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>Trial Migration 1 is an invitation for your team to review what has been migrated and identify discrepancies. The migration team will have made assumptions about data mapping — some may be incorrect. TM1 is the mechanism for finding and correcting these before they compound.</p>
+                            <ul>
+                                <li>Assign staff with financial and operational knowledge to review — not just a technical resource</li>
+                                <li>Compare migrated data against scoping-phase reports, line by line where necessary</li>
+                                <li>Document discrepancies clearly and specifically — "trust account balance is $X in source and $Y in Yao" is actionable; "the data doesn't look right" is not</li>
+                                <li>Submit feedback within the agreed review window (typically one to two weeks)</li>
+                                <li>Understand that feedback received after the window closes may not be incorporated until Trial Migration 2</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:rgba(228,96,123,0.08);">📅</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">Treat the go-live slot as a hard commercial commitment</span>
+                            <span class="accordion-summary">Your slot cannot be reallocated. Missing it means moving to the back of the migration calendar, not a rescheduled date of your choosing.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>The go-live date is agreed at project kickoff and represents a reserved capacity slot. When you accept a slot:</p>
+                            <ul>
+                                <li>That slot cannot be reallocated to another client</li>
+                                <li>Yao Technology has planned resource and team availability around that date</li>
+                                <li>Your subscription costs will commence from the agreed go-live date</li>
+                            </ul>
+                            <p>If internal readiness slips — staff availability, unresolved data queries, incomplete validation — and you miss your slot, the next available slot is determined by the migration calendar, not your preferred timeline.</p>
+                            <div class="callout">Do not wait until the week before go-live to surface problems that have been known for weeks. Escalate early — we can plan around issues if we know about them in advance.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:var(--light-bg);">🚀</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">The go-live weekend — what is required of you</span>
+                            <span class="accordion-summary">A precise sequence of client-side actions over the go-live weekend is critical. None of these steps can be deferred or skipped.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <ul>
+                                <li><strong>Friday afternoon:</strong> Lock all users out of the source system. No further transactions to be posted from this point</li>
+                                <li><strong>Friday evening:</strong> Accounts team runs the full set of agreed financial reports and provides them to the migration team — these are the definitive baseline</li>
+                                <li><strong>Friday evening:</strong> Database backup is taken (by the client or by Yao Technology, as agreed)</li>
+                                <li><strong>Saturday–Sunday:</strong> Migration team executes. Your accounts team must be available to answer data queries as they arise</li>
+                                <li><strong>Monday morning:</strong> All users ready to log in to Yao Mind. Any issues must be escalated immediately through the agreed channel</li>
+                            </ul>
+                            <div class="callout">Do not re-enter the source system during the go-live window unless specifically instructed. Parallel running of two live systems simultaneously will corrupt both datasets.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon-wrap" style="background:var(--thumb-bg);">🛟</div>
+                        <div class="accordion-trigger-text">
+                            <span class="accordion-title">Stay engaged through hypercare</span>
+                            <span class="accordion-summary">The first one to two business days post go-live is the highest-risk window of the project. All parties must be responsive and available.</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>Hypercare is the period immediately after go-live when the full user base returns to the system. During this window:</p>
+                            <ul>
+                                <li>A designated client contact must be available and responsive throughout the working day</li>
+                                <li>Triage and report issues immediately — do not accumulate a list</li>
+                                <li>Distinguish between a critical blocking issue (all users cannot work) and a cosmetic issue (a report looks different) — critical issues take absolute priority</li>
+                                <li>Do not allow staff to revert to old system workarounds — raise issues through the project channel first</li>
+                            </ul>
+                            <p>After hypercare, the project transitions to standard support. The migration team's intensive involvement ends at this point.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── CTA ─── -->
+    <section class="cta-section" id="contact">
+        <div class="section-label">Ready to migrate?</div>
+        <h2 class="cta-title">Let's talk about your data.</h2>
+        <p class="cta-sub">Whether you're exploring options or ready to book a migration slot, reach out to your relationship manager or contact us directly. We'll scope your migration, recommend the right tier, and give you a clear timeline.</p>
+        <div class="cta-contacts">
+            <a href="mailto:contact@yaotechnology.com" class="contact-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                contact@yaotechnology.com
+            </a>
+            <a href="mailto:contact@yaotechnology.com" class="contact-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Contact your Relationship Manager
+            </a>
+        </div>
+        <a href="mailto:contact@yaotechnology.com" class="btn-primary" style="display:inline-flex;">
+            Get in touch →
+        </a>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-logo">
+            <svg width="120" height="42" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <defs>
+                    <linearGradient x1="15.12%" y1="65.13%" x2="84.94%" y2="0.94%" id="yao-grad-f">
+                        <stop stop-color="#00889D" offset="0%"></stop>
+                        <stop stop-color="#56BDB9" offset="100%"></stop>
+                    </linearGradient>
+                </defs>
+                <g transform="translate(0.379, 0.302)">
+                    <g transform="translate(71.01, 10.474)" fill="rgba(255,255,255,0.7)">
+                        <path d="M13.5,36.991 C12.023,37.963 9.971,38.449 7.343,38.449 C6.55,38.449 5.768,38.422 4.994,38.368 C4.219,38.313 3.436,38.251 2.645,38.178 L2.645,31.86 C3.365,31.932 4.103,32.004 4.859,32.077 C5.615,32.148 6.371,32.166 7.127,32.131 C8.134,32.022 8.883,31.626 9.368,30.942 C9.854,30.259 10.098,29.503 10.098,28.675 C10.098,28.063 9.989,27.486 9.773,26.947 L0,0.757 L8.153,0.757 L14.472,19.873 L14.579,19.873 L20.682,0.757 L28.619,0.757 L16.955,32.131 C16.127,34.398 14.976,36.018 13.5,36.991"/>
+                        <path d="M47.599,15.012 C47.276,15.301 46.87,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.26,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.07,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.07,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.03,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.24,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.02,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.12,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+                        <path d="M67.335,18.009 C67.551,19.071 67.92,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.91,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.91,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.92,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.51,1.755 83.03,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.03,26.686 81.51,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+                    </g>
+                    <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" fill="url(#yao-grad-f)"/>
+                </g>
+            </svg>
+        </div>
+        <p class="footer-text">
+            © 2025 Yao Technology Pty Ltd. All rights reserved. &nbsp;·&nbsp;
+            <a href="mailto:contact@yaotechnology.com">contact@yaotechnology.com</a>
+        </p>
+    </footer>
+
+    <script>
+        // Accordion toggle
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            const isOpen = item.classList.contains('open');
+            // Close all
+            document.querySelectorAll('.accordion-item.open').forEach(i => i.classList.remove('open'));
+            // Open clicked unless it was already open
+            if (!isOpen) item.classList.add('open');
+        }
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.process-step, .tier-card').forEach(el => observer.observe(el));
+
+        // Animate complexity bars when tier cards become visible
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Bars animate via CSS transition once the card is visible
+                    // The CSS already handles width via .tier-card.small .complexity-fill etc.
+                    // We just need a brief delay to trigger the transition
+                    setTimeout(() => {
+                        entry.target.querySelectorAll('.complexity-fill').forEach(fill => {
+                            fill.style.transition = 'width 1.2s cubic-bezier(0.34, 1.2, 0.64, 1)';
+                        });
+                    }, 100);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.tier-card').forEach(el => barObserver.observe(el));
+    </script>
+
+</body>
+</html>

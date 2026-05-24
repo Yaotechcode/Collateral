@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yao × Xero — World-Class Legal Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-blue: #0186B0;
+    --brand-blue-dark: #027FA7;
+    --brand-navy: #0D394D;
+    --teal: #09B5B5;
+    --teal-light: #79C7D8;
+    --teal-hover: #B9EEF0;
+    --teal-bg: #ECFBFC;
+    --pink: #E4607B;
+    --pink-bg: #FFF0F3;
+    --orange: #E49060;
+    --orange-bg: #FFF5ED;
+    --yellow: #E4CB72;
+    --purple: #A363D5;
+    --purple-bg: #F9F1FC;
+    --side-text: #919EAB;
+    --border: #E1E5EF;
+    --bg-standard: #F3F7F8;
+    --bg-page: #FCFDFF;
+    --bg-current: #F7F9F9;
+    --shadow-card: 0px 8px 25px rgba(79, 140, 172, 0.15);
+    --shadow-btn: 0px 8px 16px rgba(11, 132, 197, 0.24);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-page);
+    color: var(--brand-navy);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--brand-navy) 0%, #0e5070 50%, var(--brand-blue) 100%);
+    padding: 80px 48px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(9,181,181,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(1,134,176,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+  }
+
+  .hero-logos .yao-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-divider {
+    font-size: 22px;
+    color: rgba(255,255,255,0.25);
+    font-weight: 300;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .xero-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .xero-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #13b5ea;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .xero-circle svg { width: 22px; height: 22px; }
+
+  .xero-wordmark {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal-light);
+  }
+
+  .hero-date {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.5s forwards;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.78);
+    max-width: 680px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.6s forwards;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.75s forwards;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+  }
+  .pill .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    flex-shrink: 0;
+  }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-standard);
+    border-bottom: 1px solid var(--border);
+  }
+  .scroll-hint span {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--side-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ── NAV TABS (sticky) ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(13,57,77,0.06);
+  }
+  .sticky-nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sticky-nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--side-text);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .nav-tab:hover { color: var(--brand-navy); }
+  .nav-tab.active { color: var(--brand-navy); border-bottom-color: var(--brand-blue); }
+
+  /* ── CONTENT WRAPPER ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section {
+    padding: 64px 0 32px;
+    scroll-margin-top: 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-blue);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--brand-navy);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .section-body {
+    font-size: 14px;
+    line-height: 2;
+    color: #4a6070;
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+
+  /* ── TRUST ACCOUNTING CARDS ── */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .trust-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .trust-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+  .trust-card.blue::before { background: var(--brand-blue); }
+  .trust-card.teal::before { background: var(--teal); }
+  .trust-card.purple::before { background: var(--purple); }
+
+  .trust-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(79,140,172,0.2);
+  }
+
+  .trust-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+  .trust-card.blue .trust-card-icon { background: #EBF2F3; color: var(--brand-blue); }
+  .trust-card.teal .trust-card-icon { background: var(--teal-bg); color: var(--teal); }
+  .trust-card.purple .trust-card-icon { background: var(--purple-bg); color: var(--purple); }
+
+  .trust-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .trust-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--side-text);
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-section {
+    padding: 64px 0;
+    background: var(--bg-standard);
+    margin: 0 -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    scroll-margin-top: 60px;
+  }
+
+  .flow-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .flow-diagram {
+    margin-top: 40px;
+    position: relative;
+  }
+
+  /* YAO ROW */
+  .flow-platform-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 28px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 8px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .flow-platform-bar .platform-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-navy);
+  }
+  .platform-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .platform-badge.yao { background: var(--teal-bg); color: var(--teal); }
+  .platform-badge.xero { background: #e8f8ff; color: #13b5ea; }
+
+  .flow-platform-bar .platform-desc {
+    font-size: 12px;
+    color: var(--side-text);
+    text-align: right;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* DATA STREAM CARDS */
+  .flow-streams {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .flow-streams { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .stream-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .stream-card:hover {
+    border-color: var(--brand-blue);
+    box-shadow: 0 4px 16px rgba(1,134,176,0.12);
+  }
+  .stream-card.active-stream {
+    border-color: var(--brand-blue);
+    background: #f0f9ff;
+  }
+
+  .stream-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .stream-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .stream-sub {
+    font-size: 10px;
+    color: var(--side-text);
+    line-height: 1.5;
+  }
+
+  /* ANIMATED CONNECTOR */
+  .flow-connector {
+    position: relative;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .connector-line {
+    position: relative;
+    width: 2px;
+    height: 100%;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .connector-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    width: 2px;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--brand-blue), transparent);
+    animation: flowDown 2s linear infinite;
+  }
+
+  @keyframes flowDown {
+    0% { top: -40%; }
+    100% { top: 140%; }
+  }
+
+  .connector-arrow {
+    position: absolute;
+    bottom: 0;
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid var(--brand-blue);
+  }
+
+  /* MULTI CONNECTORS */
+  .flow-multi-connectors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    height: 52px;
+  }
+  @media (max-width: 700px) {
+    .flow-multi-connectors { grid-template-columns: repeat(2, 1fr); }
+  }
+  .mini-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .mini-connector-line {
+    width: 2px;
+    height: 100%;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .mini-connector-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    width: 2px;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--brand-blue), transparent);
+    animation: flowDown 2s linear infinite;
+  }
+  .mini-connector-line.delay1::after { animation-delay: 0.3s; }
+  .mini-connector-line.delay2::after { animation-delay: 0.6s; }
+  .mini-connector-line.delay3::after { animation-delay: 0.9s; }
+
+  /* OUTPUT CARDS */
+  .output-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 14px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .output-card:hover {
+    border-color: #13b5ea;
+    box-shadow: 0 4px 16px rgba(19,181,234,0.12);
+  }
+  .output-icon { font-size: 20px; margin-bottom: 8px; }
+  .output-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .output-sub { font-size: 10px; color: var(--side-text); line-height: 1.5; }
+
+  /* ── STREAM DETAIL PANEL ── */
+  .stream-detail-panel {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--brand-blue);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-top: 16px;
+    box-shadow: 0 4px 20px rgba(1,134,176,0.1);
+    animation: slideDown 0.25s ease;
+  }
+  .stream-detail-panel.open { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-close {
+    margin-left: auto;
+    cursor: pointer;
+    color: var(--side-text);
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 300;
+    transition: color 0.15s;
+  }
+  .panel-close:hover { color: var(--brand-navy); }
+
+  .benefit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .benefit-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #4a6070;
+  }
+  .benefit-list li .bi {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    background: var(--teal-bg);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    color: var(--teal);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .benefit-list li strong {
+    color: var(--brand-navy);
+    font-weight: 600;
+  }
+
+  /* ── ACCORDIONS ── */
+  .accordion-section { padding: 64px 0; scroll-margin-top: 60px; }
+
+  .accordion {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s;
+  }
+  .accordion:hover { box-shadow: 0 8px 30px rgba(79,140,172,0.18); }
+
+  .acc-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+    background: #fff;
+    user-select: none;
+    gap: 16px;
+    transition: background 0.15s;
+  }
+  .acc-header:hover { background: var(--bg-current); }
+
+  .acc-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg-standard);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-blue);
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .accordion.open .acc-num {
+    background: var(--brand-blue);
+    color: #fff;
+  }
+
+  .acc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    flex: 1;
+  }
+
+  .acc-subtitle {
+    font-size: 12px;
+    color: var(--side-text);
+    margin-right: 12px;
+  }
+
+  .acc-chevron {
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--side-text);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .accordion.open .acc-chevron { transform: rotate(180deg); }
+
+  .acc-body {
+    display: none;
+    background: var(--bg-current);
+    border-top: 1px solid var(--border);
+    padding: 28px 24px 28px 68px;
+  }
+  .accordion.open .acc-body { display: block; animation: slideDown 0.2s ease; }
+
+  .acc-body p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4a6070;
+    margin-bottom: 16px;
+  }
+  .acc-body p:last-child { margin-bottom: 0; }
+
+  .bullet-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .bullet-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .bullet-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--brand-blue);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .bullet-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #4a6070;
+  }
+  .bullet-text strong {
+    color: var(--brand-navy);
+    font-weight: 600;
+  }
+
+  /* ── TABLE ── */
+  .table-section { padding: 64px 0; scroll-margin-top: 60px; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    box-shadow: var(--shadow-card);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+
+  .data-table thead tr {
+    background: var(--brand-navy);
+    color: #fff;
+  }
+
+  .data-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    transition: background 0.15s;
+  }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: var(--bg-current); }
+
+  .data-table td {
+    padding: 16px 20px;
+    color: var(--brand-navy);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .data-table td:first-child { font-weight: 500; color: var(--brand-navy); }
+  .data-table td:nth-child(2) { color: var(--brand-blue); font-weight: 500; }
+  .data-table td:nth-child(3) { color: #4a6070; }
+
+  .table-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--brand-navy);
+    color: rgba(255,255,255,0.6);
+    padding: 48px 24px;
+    margin-top: 80px;
+  }
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-addresses { font-size: 12px; line-height: 1.8; }
+  .footer-copy { font-size: 11px; margin-top: 8px; color: rgba(255,255,255,0.35); }
+  .footer-right { font-size: 12px; text-align: right; line-height: 1.8; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ── HIGHLIGHT QUOTE ── */
+  .highlight-quote {
+    background: linear-gradient(135deg, #EBF2F3, #ECFBFC);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 24px 28px;
+    margin: 40px 0 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--brand-navy);
+    font-style: italic;
+  }
+
+  /* xero logo inline */
+  .xero-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    vertical-align: middle;
+  }
+  .xero-dot-sm {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #13b5ea;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-logos">
+      <!-- Yao full wordmark — height matched to Xero circle (44px rendered height) -->
+      <div class="yao-logo">
+        <svg width="126" height="44" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <linearGradient x1="15.12%" y1="65.13%" x2="84.94%" y2="0.94%" id="yg">
+              <stop stop-color="#00889D" offset="0%"/>
+              <stop stop-color="#56BDB9" offset="100%"/>
+            </linearGradient>
+          </defs>
+          <!-- Y symbol -->
+          <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.220,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.770,55.39 29.944,55.395 30.117,55.395 C34.540,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.060,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.070,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.060,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.960,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.930,15.918 35.697,15.177 38.126,13.774" fill="url(#yg)"/>
+          <!-- yao text -->
+          <g transform="translate(71,10)" fill="#FFFFFF">
+            <path d="M13.5,36.99 C12.023,37.96 9.971,38.45 7.343,38.45 C6.55,38.45 5.768,38.42 4.994,38.37 C4.219,38.31 3.436,38.25 2.645,38.18 L2.645,31.86 C3.365,31.93 4.103,32 4.859,32.08 C5.615,32.15 6.371,32.17 7.127,32.13 C8.134,32.02 8.883,31.63 9.368,30.94 C9.854,30.26 10.098,29.5 10.098,28.67 C10.098,28.06 9.989,27.49 9.773,26.95 L0,0.76 L8.153,0.76 L14.472,19.87 L14.579,19.87 L20.682,0.76 L28.619,0.76 L16.955,32.13 C16.127,34.4 14.976,36.02 13.5,36.99"/>
+            <path d="M47.599,15.012 C47.276,15.301 46.870,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.260,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.070,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.070,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.030,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.240,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.020,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.120,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+            <path d="M67.335,18.009 C67.551,19.071 67.920,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.910,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.910,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.920,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.510,1.755 83.030,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.030,26.686 81.510,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="logo-divider">×</div>
+
+      <!-- Xero wordmark (white) -->
+      <div class="xero-logo-wrap">
+        <div class="xero-circle">
+          <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 5L19 19M19 5L5 19" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="xero-wordmark">xero</span>
+      </div>
+    </div>
+
+    <p class="hero-eyebrow" style="text-align:center;">Partnership Integration · 2026</p>
+
+    <h1 class="hero-title" style="text-align:center;">
+      The Combined Power of Yao and Xero:<br>
+      <em>World-Class Legal Finance</em>
+    </h1>
+
+    <p class="hero-date" style="text-align:center;">Published Friday, 13 March 2026</p>
+
+    <p class="hero-lead" style="text-align:center; margin-left:auto; margin-right:auto;">
+      A complete, compliant, and highly efficient financial ecosystem for modern law firms.
+      Yao handles the regulatory complexity of legal practice while Xero delivers the
+      strategic intelligence your firm needs to thrive.
+    </p>
+
+    <div class="hero-pills" style="justify-content:center;">
+      <span class="pill"><span class="dot"></span>SRA Accounts Rules Compliant</span>
+      <span class="pill"><span class="dot"></span>Trust Accounting (AU)</span>
+      <span class="pill"><span class="dot"></span>Real-Time KPIs</span>
+      <span class="pill"><span class="dot"></span>Zero Manual Entry</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLL HINT -->
+<div class="scroll-hint">
+  <span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="#919EAB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Scroll to explore — click any section to expand
+  </span>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <a class="nav-tab active" href="#trust">Trust Accounting</a>
+    <a class="nav-tab" href="#integration">Integration Flow</a>
+    <a class="nav-tab" href="#deep-dive">Deep Dive</a>
+    <a class="nav-tab" href="#summary">Summary Table</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 1: TRUST ACCOUNTING -->
+<!-- ══════════════════════════════════════════ -->
+<div class="content">
+  <section class="section reveal" id="trust">
+    <p class="section-label">Yao's Core Capability</p>
+    <h2 class="section-title">Client (Trust) Accounting:<br>Compliance, Power & Simplicity</h2>
+    <p class="section-body">
+      Yao's internal client accounting features simplify the most regulated area of legal practice. Engineered for both power and intuition, they ensure your firm stays compliant while remaining efficient.
+    </p>
+
+    <div class="trust-grid">
+      <div class="trust-card blue reveal">
+        <div class="trust-card-icon">⚖️</div>
+        <h4>Regulatory Compliance Built In</h4>
+        <p>Robust financial controls support SRA Accounts Rules (UK) and Trust Accounting obligations (Australia). Client funds are always protected and correctly segregated.</p>
+      </div>
+      <div class="trust-card teal reveal">
+        <div class="trust-card-icon">🧭</div>
+        <h4>Beautifully Simple Interface</h4>
+        <p>Complex tasks like managing client ledgers are made straightforward and easy to navigate — dramatically reducing the potential for error across your team.</p>
+      </div>
+      <div class="trust-card purple reveal">
+        <div class="trust-card-icon">📊</div>
+        <h4>Strategic Business Insights</h4>
+        <p>While Yao handles compliance, Xero provides the strategic intelligence for firm-wide accounts — a complete picture in one connected ecosystem.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 2: INTEGRATION FLOW DIAGRAM -->
+<!-- ══════════════════════════════════════════ -->
+<div id="integration">
+<section class="flow-section reveal">
+  <div class="flow-wrap content">
+    <p class="section-label">The Mechanics of Synergy</p>
+    <h2 class="section-title">Deep Data Integration</h2>
+    <p class="section-body">
+      Every financial transaction carries its full context into Xero — transforming raw data into a strategic asset. Click any data stream below to explore what flows through it.
+    </p>
+
+    <div class="flow-diagram">
+
+      <!-- YAO PLATFORM -->
+      <div class="flow-platform-bar reveal">
+        <div class="platform-label">
+          <span class="platform-badge yao">Yao</span>
+          Full legal practice management · Client (trust) accounting · Regulatory compliance
+        </div>
+        <div class="platform-desc">Source of all financial data</div>
+      </div>
+
+      <!-- MULTI CONNECTORS DOWN -->
+      <div class="flow-multi-connectors">
+        <div class="mini-connector"><div class="mini-connector-line"></div></div>
+        <div class="mini-connector"><div class="mini-connector-line delay1"></div></div>
+        <div class="mini-connector"><div class="mini-connector-line delay2"></div></div>
+        <div class="mini-connector"><div class="mini-connector-line delay3"></div></div>
+      </div>
+
+      <!-- DATA STREAM CARDS -->
+      <div class="flow-streams" id="streamGrid">
+        <div class="stream-card" onclick="toggleStream('invoices')" id="card-invoices">
+          <div class="stream-icon">🧾</div>
+          <div class="stream-title">Invoices</div>
+          <div class="stream-sub">True invoice sync · Contact creation · Audit ready</div>
+        </div>
+        <div class="stream-card" onclick="toggleStream('fees')" id="card-fees">
+          <div class="stream-icon">⏱️</div>
+          <div class="stream-title">Fee Earner Time</div>
+          <div class="stream-sub">Grouped entries · Nominal accounts · Per-lawyer KPIs</div>
+        </div>
+        <div class="stream-card" onclick="toggleStream('tracking')" id="card-tracking">
+          <div class="stream-icon">🗂️</div>
+          <div class="stream-title">Tracking Categories</div>
+          <div class="stream-sub">Department & office · Location / branch data</div>
+        </div>
+        <div class="stream-card" onclick="toggleStream('disbursements')" id="card-disbursements">
+          <div class="stream-icon">💼</div>
+          <div class="stream-title">Disbursements</div>
+          <div class="stream-sub">Matter number · Description · Tax detail</div>
+        </div>
+      </div>
+
+      <!-- DETAIL PANELS -->
+      <div class="stream-detail-panel" id="panel-invoices">
+        <div class="panel-title">
+          🧾 High-Fidelity Invoicing & Contact Management
+          <span class="panel-close" onclick="closePanel('invoices')">✕</span>
+        </div>
+        <ul class="benefit-list">
+          <li><span class="bi">✓</span><span><strong>True Invoice Sync:</strong> Invoices are recognised in Xero as formal purchases of services — not just data records.</span></li>
+          <li><span class="bi">✓</span><span><strong>Automated Contact Creation:</strong> Clients are automatically established as Contacts in Xero with their full registered address.</span></li>
+          <li><span class="bi">✓</span><span><strong>Statements of Account:</strong> Produce professional statements directly from Xero, viewing each client as a true purchaser with billing history.</span></li>
+          <li><span class="bi">✓</span><span><strong>Audit Readiness:</strong> Native Xero objects maintain a clean, transparent audit trail essential for regulatory compliance.</span></li>
+        </ul>
+      </div>
+
+      <div class="stream-detail-panel" id="panel-fees">
+        <div class="panel-title">
+          ⏱️ Fee Earner & Performance Analytics
+          <span class="panel-close" onclick="closePanel('fees')">✕</span>
+        </div>
+        <ul class="benefit-list">
+          <li><span class="bi">✓</span><span><strong>Granular Time Entries:</strong> Each fee earner's grouped time entries appear as separate row items on the Xero invoice.</span></li>
+          <li><span class="bi">✓</span><span><strong>Nominal Account Mapping:</strong> Fee income is tracked against specific nominal accounts for each individual lawyer.</span></li>
+          <li><span class="bi">✓</span><span><strong>Real-Time KPIs:</strong> Xero's reporting engine generates business intelligence on fee earner performance and targets.</span></li>
+          <li><span class="bi">✓</span><span><strong>Performance Targets:</strong> Enable data-driven conversations with fee earners backed by objective real-time data.</span></li>
+        </ul>
+      </div>
+
+      <div class="stream-detail-panel" id="panel-tracking">
+        <div class="panel-title">
+          🗂️ Segmented Reporting via Tracking Categories
+          <span class="panel-close" onclick="closePanel('tracking')">✕</span>
+        </div>
+        <ul class="benefit-list">
+          <li><span class="bi">✓</span><span><strong>Department Data:</strong> Practice area categorisation passed as Xero Tracking Categories.</span></li>
+          <li><span class="bi">✓</span><span><strong>Office / Branch:</strong> Location data enables automatic segmentation across multiple offices.</span></li>
+          <li><span class="bi">✓</span><span><strong>Automated P&amp;L Reports:</strong> Xero automatically produces Profit &amp; Loss reports broken down by branch and practice area.</span></li>
+          <li><span class="bi">✓</span><span><strong>True Profitability:</strong> Understand which departments and branches are genuinely profitable — not just busy.</span></li>
+        </ul>
+      </div>
+
+      <div class="stream-detail-panel" id="panel-disbursements">
+        <div class="panel-title">
+          💼 Comprehensive Disbursement & Audit Control
+          <span class="panel-close" onclick="closePanel('disbursements')">✕</span>
+        </div>
+        <ul class="benefit-list">
+          <li><span class="bi">✓</span><span><strong>Full Data Sync:</strong> Description, matter number and relevant tax process transferred with every disbursement.</span></li>
+          <li><span class="bi">✓</span><span><strong>Liability Management:</strong> Xero manages disbursement control nominals, giving immediate visibility into supplier exposure.</span></li>
+          <li><span class="bi">✓</span><span><strong>Cost Recovery:</strong> Monitor recovery and exposure in real-time — both paid and unpaid items surfaced instantly.</span></li>
+          <li><span class="bi">✓</span><span><strong>Unimpeachable Audit Trail:</strong> Every disbursement attached directly to invoices within Xero for complete transparency.</span></li>
+        </ul>
+      </div>
+
+      <!-- SINGLE CONNECTOR TO XERO -->
+      <div class="flow-connector">
+        <div class="connector-line">
+          <div class="connector-arrow"></div>
+        </div>
+      </div>
+
+      <!-- XERO PLATFORM -->
+      <div class="flow-platform-bar reveal" style="border-color: #13b5ea33; background: linear-gradient(to right, #fff, #f0fbff);">
+        <div class="platform-label">
+          <span class="platform-badge xero" style="background:#e3f6fd; color:#0095c5;">Xero</span>
+          Global leading financial office accounting engine
+        </div>
+        <div class="platform-desc">Intelligence & strategic output</div>
+      </div>
+
+      <!-- MULTI CONNECTORS DOWN -->
+      <div class="flow-multi-connectors">
+        <div class="mini-connector"><div class="mini-connector-line"></div></div>
+        <div class="mini-connector"><div class="mini-connector-line delay1"></div></div>
+        <div class="mini-connector"><div class="mini-connector-line delay2"></div></div>
+        <div class="mini-connector"><div class="mini-connector-line delay3"></div></div>
+      </div>
+
+      <!-- OUTPUT CARDS -->
+      <div class="flow-streams">
+        <div class="output-card">
+          <div class="output-icon">📈</div>
+          <div class="output-title">Reporting</div>
+          <div class="output-sub">P&amp;L by dept/branch · Statements of account</div>
+        </div>
+        <div class="output-card">
+          <div class="output-icon">🎯</div>
+          <div class="output-title">Performance KPIs</div>
+          <div class="output-sub">Fee earner targets · Real-time analytics</div>
+        </div>
+        <div class="output-card">
+          <div class="output-icon">🔒</div>
+          <div class="output-title">Liability Management</div>
+          <div class="output-sub">Disbursement nominals · Supplier exposure</div>
+        </div>
+        <div class="output-card">
+          <div class="output-icon">✅</div>
+          <div class="output-title">Compliance & Audit</div>
+          <div class="output-sub">Disbursement recovery · Audit trail</div>
+        </div>
+      </div>
+
+    </div><!-- /flow-diagram -->
+
+    <div class="highlight-quote reveal">
+      "Combining the specialised legal reporting of Yao with the accounting power of Xero provides law firms with incredible data analysis capabilities — allowing them to operate in the most efficient and profitable manner possible."
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 3: DEEP DIVE ACCORDIONS -->
+<!-- ══════════════════════════════════════════ -->
+<div class="content">
+  <section class="accordion-section reveal" id="deep-dive">
+    <p class="section-label">Integration Details</p>
+    <h2 class="section-title">Three Pillars of Synergy</h2>
+    <p class="section-body">
+      Each integration pillar is engineered to eliminate manual work while delivering a richer, more actionable data layer. Expand any section to explore.
+    </p>
+
+    <!-- ACCORDION 1 -->
+    <div class="accordion" id="acc1">
+      <div class="acc-header" onclick="toggleAcc('acc1')">
+        <div class="acc-num">1</div>
+        <div class="acc-title">High-Fidelity Invoicing & Contact Management</div>
+        <div class="acc-subtitle">3 key benefits</div>
+        <div class="acc-chevron">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#919EAB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <p>When an invoice is generated in Yao, it is synchronised with Xero as a <strong>True Invoice</strong> — ensuring the accounting system recognises it as a formal purchase of services, not merely a data entry.</p>
+        <div class="bullet-group">
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Automated Contact Creation:</strong> The client is automatically established as a Contact within the Xero database, including their full registered address — eliminating duplicate data entry entirely.</div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Financial Relationship Tracking:</strong> Firms can produce professional Statements of Account directly from Xero, viewing each client as a true purchaser with a complete history of billed services.</div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Audit Readiness:</strong> By treating invoices as native Xero objects, the firm maintains a clean, transparent audit trail which is essential for regulatory compliance under SRA rules.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCORDION 2 -->
+    <div class="accordion" id="acc2">
+      <div class="acc-header" onclick="toggleAcc('acc2')">
+        <div class="acc-num">2</div>
+        <div class="acc-title">Fee Earner & Performance Analytics</div>
+        <div class="acc-subtitle">3 key benefits</div>
+        <div class="acc-chevron">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#919EAB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <p>The integration goes beyond simple totals by sending each fee earner's grouped time entries as <strong>separate row items</strong> on the Xero invoice — enabling a level of granular reporting that is vital for modern practice management.</p>
+        <div class="bullet-group">
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Nominal Account Mapping:</strong> Fee income is tracked against specific nominal accounts in Xero for each individual lawyer, enabling precise profitability analysis per fee earner.</div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>KPI Generation:</strong> This level of detail allows Xero to utilise its reporting engine to provide real-time KPIs and business information regarding fee earner performance and targets.</div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Segmented Reporting:</strong> Department and Office Location/Branch data is passed as Tracking Categories, enabling Xero to automatically produce P&amp;L reports by location and practice area.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCORDION 3 -->
+    <div class="accordion" id="acc3">
+      <div class="acc-header" onclick="toggleAcc('acc3')">
+        <div class="acc-num">3</div>
+        <div class="acc-title">Comprehensive Disbursement & Audit Control</div>
+        <div class="acc-subtitle">2 key benefits</div>
+        <div class="acc-chevron">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#919EAB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <p>Disbursements are synchronised with a full data set — including description, matter number, and relevant tax process — providing an <strong>unimpeachable audit trail</strong> and real-time cost visibility.</p>
+        <div class="bullet-group">
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Liability Management:</strong> Xero manages disbursement control nominals effectively, providing immediate visibility into the firm's exposure to suppliers for both paid and unpaid items.</div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot"></div>
+            <div class="bullet-text"><strong>Unified Visibility:</strong> Because disbursements are attached directly to invoices within the Xero environment, the firm can monitor cost recovery and exposure in real-time across all matters.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 4: SUMMARY TABLE -->
+<!-- ══════════════════════════════════════════ -->
+<div class="content">
+  <section class="table-section reveal" id="summary">
+    <p class="section-label">At a Glance</p>
+    <h2 class="section-title">Integration Summary</h2>
+    <p class="section-body">Every data point that flows from Yao into Xero, and the strategic capability it unlocks.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Point → Xero</th>
+          <th>Xero Mechanism</th>
+          <th>Strategic Benefit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Client &amp; Address</td>
+          <td>Contact Database</td>
+          <td>Native Statements of Account and CRM-style financial history per client.</td>
+        </tr>
+        <tr>
+          <td>Grouped Time Entries</td>
+          <td>Individual Row Items</td>
+          <td>Granular tracking of fee earner revenue against specific nominal accounts.</td>
+        </tr>
+        <tr>
+          <td>Department / Branch</td>
+          <td>Tracking Categories</td>
+          <td>Automated P&amp;L reports segmented by location and practice area.</td>
+        </tr>
+        <tr>
+          <td>Full Disbursement Data</td>
+          <td>Audit Trail / Nominals</td>
+          <td>Clear visibility of supplier exposure and disbursement recovery in real-time.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <!-- Full Yao wordmark in footer — viewBox covers the full 160×56 canvas including "ao" text -->
+      <svg width="130" height="46" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+          <linearGradient x1="15.12%" y1="65.13%" x2="84.94%" y2="0.94%" id="yg2">
+            <stop stop-color="#00889D" offset="0%"/>
+            <stop stop-color="#56BDB9" offset="100%"/>
+          </linearGradient>
+        </defs>
+        <!-- Y symbol -->
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.220,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.770,55.39 29.944,55.395 30.117,55.395 C34.540,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.060,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142" fill="url(#yg2)"/>
+        <!-- yao text — all three letters -->
+        <g transform="translate(71.009755,10.4736)" fill="#ffffff" opacity="0.85">
+          <!-- y -->
+          <path d="M13.5,36.99 C12.023,37.96 9.971,38.45 7.343,38.45 C6.55,38.45 5.768,38.42 4.994,38.37 C4.219,38.31 3.436,38.25 2.645,38.18 L2.645,31.86 C3.365,31.93 4.103,32 4.859,32.08 C5.615,32.15 6.371,32.17 7.127,32.13 C8.134,32.02 8.883,31.63 9.368,30.94 C9.854,30.26 10.098,29.5 10.098,28.67 C10.098,28.06 9.989,27.49 9.773,26.95 L0,0.76 L8.153,0.76 L14.472,19.87 L14.579,19.87 L20.682,0.76 L28.619,0.76 L16.955,32.13 C16.127,34.4 14.976,36.02 13.5,36.99"/>
+          <!-- a -->
+          <path d="M47.599,15.012 C47.276,15.301 46.870,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.260,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.070,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.070,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.030,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.240,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.020,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.120,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+          <!-- o -->
+          <path d="M67.335,18.009 C67.551,19.071 67.920,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.910,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.910,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.920,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.510,1.755 83.030,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.030,26.686 81.510,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+        </g>
+      </svg>
+      <div class="footer-addresses">
+        Yao Technology (UK) · Park House, North Street, Horsham, England, RH12 1RN<br>
+        Yao Technology (Australia) · Level 1, 229 Macquarie Street, Sydney, 2000
+      </div>
+      <div class="footer-copy">© 2026 Yao Technology. All rights reserved.</div>
+    </div>
+    <div class="footer-right">
+      <div style="margin-bottom:6px; color:rgba(255,255,255,0.8); font-weight:500;">In partnership with</div>
+      <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#13b5ea;display:flex;align-items:center;justify-content:center;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2L12 12M12 2L2 12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span style="font-size:20px;font-weight:300;letter-spacing:-0.5px;color:white;">xero</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── STICKY NAV ACTIVE STATE ──
+  const tabs = document.querySelectorAll('.nav-tab');
+  const sections = ['trust','integration','deep-dive','summary'];
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    });
+    tabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (tab.getAttribute('href') === '#' + current) tab.classList.add('active');
+    });
+  });
+
+  // ── ACCORDION ──
+  function toggleAcc(id) {
+    const el = document.getElementById(id);
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // ── STREAM DETAIL PANELS ──
+  const streamIds = ['invoices','fees','tracking','disbursements'];
+
+  function toggleStream(id) {
+    const panel = document.getElementById('panel-' + id);
+    const card = document.getElementById('card-' + id);
+    const isOpen = panel.classList.contains('open');
+
+    // Close all
+    streamIds.forEach(s => {
+      document.getElementById('panel-' + s).classList.remove('open');
+      document.getElementById('card-' + s).classList.remove('active-stream');
+    });
+
+    // Open if wasn't open
+    if (!isOpen) {
+      panel.classList.add('open');
+      card.classList.add('active-stream');
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+
+  function closePanel(id) {
+    document.getElementById('panel-' + id).classList.remove('open');
+    document.getElementById('card-' + id).classList.remove('active-stream');
+  }
+</script>
+</body>
+</html>

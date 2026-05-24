@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yao — Security Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:      #071A24;
+  --navy-mid:  #0D2A3A;
+  --navy-lt:   #0D394D;
+  --teal:      #09B5B5;
+  --blue:      #0186B0;
+  --blue-lt:   #79C7D8;
+  --blue-pale: #B9EEF0;
+  --border:    rgba(9,181,181,0.18);
+  --border-lt: rgba(9,181,181,0.08);
+  --text:      #E8F4F7;
+  --text-muted:#8BAEBF;
+  --text-dim:  #4E7A8A;
+  --white:     #FFFFFF;
+  --accent-warn: #E4CB72;
+  --card-bg:   rgba(13,42,58,0.7);
+  --card-border: rgba(9,181,181,0.15);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ── CANVAS BG ── */
+#bg-canvas {
+  position:fixed;inset:0;
+  pointer-events:none;z-index:0;
+  opacity:0.35;
+}
+
+/* ── NAV ── */
+nav {
+  position:sticky;top:0;z-index:200;
+  background: rgba(7,26,36,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:14px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-left{display:flex;align-items:center;gap:20px}
+.nav-logo{height:30px;width:auto}
+.nav-back{
+  color:var(--text-muted);font-size:13px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;font-weight:500;
+  transition:color .2s;
+}
+.nav-back:hover{color:var(--teal)}
+.nav-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(9,181,181,0.12);
+  border:1px solid var(--border);
+  border-radius:20px;padding:6px 14px;
+  font-size:12px;font-weight:600;color:var(--teal);
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.nav-pill-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── HERO ── */
+.hero {
+  position:relative;z-index:1;
+  min-height:540px;
+  display:flex;align-items:center;
+  padding:90px 52px 80px;
+  overflow:hidden;
+}
+.hero-gfx {
+  position:absolute;right:-40px;top:50%;
+  transform:translateY(-50%);
+  width:480px;height:480px;
+  opacity:.12;
+  pointer-events:none;
+}
+/* shield rings */
+.ring {
+  position:absolute;border-radius:50%;
+  border:1px solid var(--teal);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:expand 4s ease-out infinite;
+}
+.ring:nth-child(1){width:120px;height:120px;animation-delay:0s}
+.ring:nth-child(2){width:220px;height:220px;animation-delay:.6s}
+.ring:nth-child(3){width:340px;height:340px;animation-delay:1.2s}
+.ring:nth-child(4){width:460px;height:460px;animation-delay:1.8s}
+@keyframes expand{
+  0%{opacity:.6;transform:translate(-50%,-50%) scale(0.92)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(9,181,181,0.1);
+  border:1px solid var(--border);
+  border-radius:4px;padding:5px 12px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:24px;
+}
+.hero h1{
+  font-size:52px;font-weight:700;line-height:1.1;
+  color:var(--white);margin-bottom:20px;
+  max-width:580px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--teal),var(--blue-lt));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:16px;color:var(--text-muted);
+  max-width:520px;line-height:1.75;margin-bottom:36px;
+}
+.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue);color:#fff;
+  border:none;border-radius:6px;
+  padding:12px 22px;font-size:13px;font-weight:600;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 8px 24px rgba(1,134,176,.35);
+  transition:background .2s,transform .15s,box-shadow .2s;
+  font-family:inherit;
+}
+.btn-primary:hover{background:#027FA7;transform:translateY(-1px);box-shadow:0 12px 28px rgba(1,134,176,.45)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--teal);
+  border:1px solid var(--border);border-radius:6px;
+  padding:11px 22px;font-size:13px;font-weight:600;
+  cursor:pointer;text-decoration:none;
+  transition:background .2s,border-color .2s;
+  font-family:inherit;
+}
+.btn-ghost:hover{background:rgba(9,181,181,0.08);border-color:var(--teal)}
+
+/* ── TRUST BAR ── */
+.trust-bar{
+  position:relative;z-index:1;
+  background:rgba(13,42,58,0.6);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:20px 52px;
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;
+}
+.trust-item{
+  display:flex;align-items:center;gap:10px;
+  padding:0 32px;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+.trust-item:first-child{padding-left:0}
+.trust-item:last-child{border-right:none}
+.trust-icon{
+  width:32px;height:32px;border-radius:6px;
+  background:rgba(9,181,181,0.12);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.trust-icon svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.trust-label{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap}
+.trust-sub{font-size:11px;color:var(--text-muted)}
+
+/* ── WRAPPER ── */
+.wrap{
+  position:relative;z-index:1;
+  max-width:980px;margin:0 auto;padding:64px 52px;
+}
+
+/* ── SECTION LABEL ── */
+.sec-label{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:10px;
+}
+.sec-label-line{width:28px;height:2px;background:var(--teal);border-radius:2px}
+.sec-label span{
+  font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--teal);
+}
+.sec-title{
+  font-size:30px;font-weight:700;color:var(--white);
+  margin-bottom:12px;line-height:1.2;
+}
+.sec-body{font-size:15px;color:var(--text-muted);line-height:1.75;max-width:640px}
+
+/* ── CTO CALLOUT ── */
+.cto-callout{
+  margin:52px 0;
+  background:linear-gradient(135deg,rgba(1,134,176,.15) 0%,rgba(9,181,181,.1) 100%);
+  border:1px solid var(--border);
+  border-radius:12px;padding:36px 40px;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+}
+.cto-callout::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(9,181,181,.12),transparent 70%);
+}
+.cto-quote{
+  font-size:18px;font-weight:500;color:var(--white);
+  line-height:1.6;font-style:italic;
+  position:relative;padding-left:20px;
+}
+.cto-quote::before{
+  content:'';position:absolute;left:0;top:4px;bottom:4px;
+  width:3px;border-radius:2px;
+  background:linear-gradient(180deg,var(--teal),var(--blue));
+}
+.cto-meta{font-size:13px;color:var(--text-muted);margin-top:10px;font-style:normal;font-weight:500}
+.cto-meta strong{color:var(--teal)}
+.cto-badge{
+  background:rgba(9,181,181,0.1);
+  border:1px solid var(--border);
+  border-radius:8px;padding:16px 20px;
+  text-align:center;white-space:nowrap;
+}
+.cto-badge-num{font-size:28px;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace}
+.cto-badge-lbl{font-size:11px;color:var(--text-muted);margin-top:2px}
+
+/* ── ACCORDION SECTIONS ── */
+.pillars{margin-top:48px;display:flex;flex-direction:column;gap:0}
+
+.pillar{
+  border-bottom:1px solid var(--border-lt);
+  overflow:hidden;
+}
+.pillar:first-child{border-top:1px solid var(--border-lt)}
+
+.pillar-head{
+  display:flex;align-items:center;gap:16px;
+  padding:20px 0;cursor:pointer;
+  user-select:none;
+  transition:color .2s;
+  list-style:none;
+}
+.pillar-head:hover .pillar-title{color:var(--white)}
+
+.pillar-num{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--text-dim);
+  font-weight:500;width:28px;flex-shrink:0;
+}
+.pillar-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(9,181,181,0.1);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:background .2s,border-color .2s;
+}
+.pillar-icon svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.pillar.open .pillar-icon{background:rgba(9,181,181,0.2);border-color:var(--teal)}
+
+.pillar-title{
+  font-size:16px;font-weight:600;color:var(--text);
+  flex:1;transition:color .2s;
+}
+.pillar-tag{
+  font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;
+  background:rgba(9,181,181,0.1);border:1px solid var(--border);
+  color:var(--teal);flex-shrink:0;
+}
+.pillar-chevron{
+  width:20px;height:20px;flex-shrink:0;
+  color:var(--text-dim);transition:transform .3s,color .2s;
+}
+.pillar.open .pillar-chevron{transform:rotate(180deg);color:var(--teal)}
+
+.pillar-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1);
+}
+.pillar.open .pillar-body{max-height:600px}
+
+.pillar-inner{
+  padding:0 0 28px 80px;
+}
+.pillar-inner p{
+  font-size:14px;color:var(--text-muted);line-height:1.75;
+  margin-bottom:16px;
+}
+.pillar-inner p:last-child{margin-bottom:0}
+
+.feature-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-top:4px;
+}
+.feature-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(13,42,58,0.5);
+  border:1px solid var(--border-lt);
+  border-radius:6px;padding:12px 14px;
+}
+.feature-item-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--teal);flex-shrink:0;margin-top:5px;
+}
+.feature-item-text{font-size:13px;color:var(--text);font-weight:500}
+.feature-item-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+/* ── COMMITMENT GRID ── */
+.commit-grid{
+  margin-top:56px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.commit-card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:10px;padding:24px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(8px);
+  transition:border-color .2s,transform .2s;
+}
+.commit-card:hover{border-color:rgba(9,181,181,.4);transform:translateY(-2px)}
+.commit-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  opacity:0;transition:opacity .2s;
+  border-radius:0 0 10px 10px;
+}
+.commit-card:hover::after{opacity:1}
+.commit-icon{
+  width:40px;height:40px;border-radius:8px;
+  background:rgba(9,181,181,0.1);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.commit-icon svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.commit-card h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:8px}
+.commit-card p{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* ── COMPLIANCE BAND ── */
+.compliance-band{
+  margin-top:56px;
+  background:rgba(13,42,58,0.5);
+  border:1px solid var(--border);
+  border-radius:12px;padding:32px 36px;
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+}
+.compliance-band h3{font-size:18px;font-weight:600;color:var(--white);margin-bottom:8px}
+.compliance-band p{font-size:14px;color:var(--text-muted);line-height:1.7}
+.gdpr-badge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:90px;height:90px;border-radius:50%;
+  border:2px solid var(--teal);
+  background:rgba(9,181,181,.08);
+  flex-shrink:0;
+}
+.gdpr-badge span:first-child{font-size:18px;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace}
+.gdpr-badge span:last-child{font-size:9px;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  background:rgba(4,14,20,0.9);
+  border-top:1px solid var(--border);
+  padding:28px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-left{font-size:13px;color:var(--text-dim)}
+.footer-right{display:flex;gap:20px;align-items:center}
+.footer-right a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.footer-right a:hover{color:var(--teal)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── MONO CODE STYLE ── */
+.mono{font-family:'DM Mono',monospace;font-size:12px;color:var(--teal)}
+
+@media(max-width:768px){
+  nav,.hero,.wrap,footer,.trust-bar{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:34px}
+  .hero-gfx{display:none}
+  .feature-list{grid-template-columns:1fr}
+  .commit-grid{grid-template-columns:1fr}
+  .compliance-band{grid-template-columns:1fr}
+  .gdpr-badge{display:none}
+  .cto-callout{grid-template-columns:1fr}
+  .cto-badge{display:none}
+  .pillar-inner{padding-left:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- Animated background canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <!-- Inline SVG logo (white wordmark + teal icon for dark bg) -->
+    <svg class="nav-logo" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" id="nsh1"></path>
+        <linearGradient x1="15%" y1="65%" x2="85%" y2="1%" id="nshg">
+          <stop stop-color="#00889D" offset="0%"/><stop stop-color="#56BDB9" offset="100%"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(0.379,0.302)">
+        <g transform="translate(71.01,10.474)" fill="#ffffff">
+          <path d="M13.5,36.99 C12.023,37.96 9.971,38.45 7.343,38.45 C6.55,38.45 5.768,38.42 4.994,38.37 C4.219,38.31 3.436,38.25 2.645,38.18 L2.645,31.86 C3.365,31.93 4.103,32 4.859,32.08 C5.615,32.15 6.371,32.17 7.127,32.13 C8.134,32.02 8.883,31.63 9.368,30.94 C9.854,30.26 10.098,29.5 10.098,28.67 C10.098,28.06 9.989,27.49 9.773,26.95 L0,0.76 L8.153,0.76 L14.472,19.87 L14.579,19.87 L20.682,0.76 L28.619,0.76 L16.955,32.13 C16.127,34.4 14.976,36.02 13.5,36.99"/>
+          <path d="M47.599,15.012 C47.276,15.301 46.87,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.26,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.07,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.07,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.03,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.24,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.02,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.12,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+          <path d="M67.335,18.009 C67.551,19.071 67.92,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.91,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.91,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.92,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.51,1.755 83.03,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.03,26.686 81.51,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+        </g>
+        <mask id="nshm" fill="white"><use xlink:href="#nsh1"/></mask>
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" fill="url(#nshg)" mask="url(#nshm)"/>
+      </g>
+    </svg>
+    <a class="nav-back" href="/collateral/">← Back to Resources</a>
+  </div>
+  <div class="nav-pill">
+    <div class="nav-pill-dot"></div>
+    Security Overview
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-gfx" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Software Security Standards
+    </div>
+    <h1>Security built to<br><em>fintech standards</em>,<br>for legal practice</h1>
+    <p class="hero-sub">Yao is engineered with enterprise-grade security at every layer — from encrypted data storage and cloud isolation through to application firewalls and role-based access control. Our approach is grounded in industry best practices and continuously evolving.</p>
+    <div class="hero-cta-row">
+      <a href="mailto:contact@yaotechnology.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Security Enquiries
+      </a>
+      <a href="https://yaotechnology.com" class="btn-ghost" target="_blank">
+        yaotechnology.com
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div><div class="trust-label">AWS Hosted</div><div class="trust-sub">Cloud-native infrastructure</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div><div class="trust-label">2FA Enforced</div><div class="trust-sub">All users &amp; client portals</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+    <div><div class="trust-label">Encrypted at Rest</div><div class="trust-sub">All client data &amp; documents</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></div>
+    <div><div class="trust-label">3× Daily Backups</div><div class="trust-sub">Secure offsite storage</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <div><div class="trust-label">GDPR Aligned</div><div class="trust-sub">UK &amp; AU data protection</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16,6 12,2 8,6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+    <div><div class="trust-label">WAF Protected</div><div class="trust-sub">XSS, SQLi, DoS defence</div></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="reveal">
+    <div class="sec-label"><div class="sec-label-line"></div><span>Our Approach</span></div>
+    <h2 class="sec-title">Security is a first principle, not an afterthought</h2>
+    <p class="sec-body">Yao was architected from the ground up with security as a core design constraint. Led by a CTO who served as CEO of a $30m fintech company, our engineering team applies financial-sector security rigour to legal practice management — because the data law firms hold demands nothing less.</p>
+    <p class="sec-body" style="margin-top:10px">We adhere to recognised industry best practices across data security, application security, infrastructure, and access control. Our security posture is not static: we continuously review, test, and improve our measures in response to an evolving threat landscape.</p>
+  </div>
+
+  <!-- CTO CALLOUT -->
+  <div class="cto-callout reveal">
+    <div>
+      <div class="cto-quote">
+        "We treat every law firm's data as if it were our own client's confidential matter. The security architecture we've built reflects the standards I applied running financial infrastructure — because that's the benchmark this industry deserves."
+        <div class="cto-meta">— <strong>Henrique Rusca</strong>, CTO, Yao Technology &nbsp;·&nbsp; CEO, $30M fintech</div>
+      </div>
+    </div>
+    <div class="cto-badge">
+      <div class="cto-badge-num">4×</div>
+      <div class="cto-badge-lbl">Daily automated<br>database backups</div>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="reveal" style="margin-top:52px">
+    <div class="sec-label"><div class="sec-label-line"></div><span>Security Architecture</span></div>
+    <h2 class="sec-title">Five layers of protection</h2>
+    <p class="sec-body">Each layer of the Yao platform is independently hardened. Click any section to explore the controls in detail.</p>
+  </div>
+
+  <div class="pillars reveal">
+
+    <!-- DATA SECURITY -->
+    <div class="pillar open">
+      <div class="pillar-head" onclick="toggle(this)">
+        <span class="pillar-num mono">01</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <span class="pillar-title">Data Security</span>
+        <span class="pillar-tag">Foundation</span>
+        <svg class="pillar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-inner">
+          <p>All client data is protected at the storage, network, and environment level. Yao's multi-tenant architecture ensures complete data isolation between firms, with encryption applied both at rest and in transit.</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Isolated Cloud Accounts</div><div class="feature-item-sub">Separate AWS accounts for production and staging; no cross-contamination of live data</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Segregated Database Clusters</div><div class="feature-item-sub">Production and staging databases are strictly separated environments</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Encryption at Rest</div><div class="feature-item-sub">All documents and client data are encrypted within the multi-tenant architecture</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Virtual Private Cloud (VPC)</div><div class="feature-item-sub">Database access restricted to whitelisted IP regions via a dedicated VPC</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">AWS CloudTrail Audit Logs</div><div class="feature-item-sub">Full audit trail of all developer actions within the cloud environment</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Role-Scoped Developer Access</div><div class="feature-item-sub">Senior developers access production; junior developers limited to read-only</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLICATION SECURITY -->
+    <div class="pillar">
+      <div class="pillar-head" onclick="toggle(this)">
+        <span class="pillar-num mono">02</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <span class="pillar-title">Application Security</span>
+        <span class="pillar-tag">Active Defence</span>
+        <svg class="pillar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-inner">
+          <p>Every request into Yao passes through multiple security controls before reaching client data. Our application layer is designed to withstand common and sophisticated attack vectors.</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">SSL / HTTPS Everywhere</div><div class="feature-item-sub">All browser-to-server communication encrypted in transit</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Web Application Firewall (WAF)</div><div class="feature-item-sub">Filters malicious traffic; protects against XSS, SQL injection &amp; DoS attacks</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Signed File Retrieval</div><div class="feature-item-sub">Expirable signed links prevent unauthorised document sharing</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Signed URL Uploads</div><div class="feature-item-sub">Authenticated upload requests prevent DoS via excessive file operations</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Brute-Force Monitoring</div><div class="feature-item-sub">WAF detects and responds to repeated failed login attempts</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATION -->
+    <div class="pillar">
+      <div class="pillar-head" onclick="toggle(this)">
+        <span class="pillar-num mono">03</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <span class="pillar-title">Authentication &amp; Identity</span>
+        <span class="pillar-tag">Zero-Trust</span>
+        <svg class="pillar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-inner">
+          <p>Yao enforces strong authentication at every access point — for firm staff, clients, and digital signature workflows. No user or client can access Yao without satisfying multi-factor requirements.</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">2FA for All Staff Logins</div><div class="feature-item-sub">Utilise the power of Microsoft SSO and Entra security protocols</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Client Portal 2FA</div><div class="feature-item-sub">SMS authentication secures client access to the portal</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">e-Signature Authentication</div><div class="feature-item-sub">2FA SMS protects digital signature workflows end-to-end</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Microsoft SSO Support</div><div class="feature-item-sub">Enterprise single sign-on via Microsoft identity platform</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Form Submission Protection</div><div class="feature-item-sub">Client form submissions secured with SMS verification</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESS CONTROL -->
+    <div class="pillar">
+      <div class="pillar-head" onclick="toggle(this)">
+        <span class="pillar-num mono">04</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <span class="pillar-title">Access Control &amp; Authorisation</span>
+        <span class="pillar-tag">Least Privilege</span>
+        <svg class="pillar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-inner">
+          <p>Yao implements the principle of least privilege throughout — both at the user level within law firms and at the cloud infrastructure level. Access is precisely scoped to role and need.</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Role-Based Access Control</div><div class="feature-item-sub">Permissions defined per role: lawyers, accountants, back office, administrators</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Least Privilege Infrastructure</div><div class="feature-item-sub">Each cloud resource holds only the permissions it strictly requires</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Lateral Movement Restriction</div><div class="feature-item-sub">Scoped permissions limit attacker movement in the event of a compromise</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Developer Access Tiers</div><div class="feature-item-sub">Production access restricted to senior engineers; junior access read-only</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFRASTRUCTURE -->
+    <div class="pillar">
+      <div class="pillar-head" onclick="toggle(this)">
+        <span class="pillar-num mono">05</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <span class="pillar-title">Infrastructure &amp; Operations</span>
+        <span class="pillar-tag">High Availability</span>
+        <svg class="pillar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-inner">
+          <p>Yao's infrastructure is serverless, declarative, and designed for resilience. Automated operations reduce human error, and our backup cadence ensures recoverability from any failure scenario.</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Serverless Architecture</div><div class="feature-item-sub">Auto-scaling AWS infrastructure with no single points of failure</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Infrastructure-as-Code (IaC)</div><div class="feature-item-sub">All infrastructure defined in code — consistent, auditable, reproducible</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Multiple Daily Automated Backups</div><div class="feature-item-sub">Database clusters backed up three times daily to secure offsite storage</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">Disaster Recovery Ready</div><div class="feature-item-sub">IaC enables rapid environment reconstruction; backups enable data restoration</div></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-dot"></div>
+              <div><div class="feature-item-text">99.9% Uptime SLA</div><div class="feature-item-sub">High-availability design across AWS availability zones</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pillars -->
+
+  <!-- COMMITMENT GRID -->
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-label"><div class="sec-label-line"></div><span>Our Commitment</span></div>
+    <h2 class="sec-title">Continuously improving</h2>
+    <p class="sec-body">Security is not a destination. We treat it as a continuous discipline — reviewing, testing, and evolving our posture as the threat landscape changes and the platform grows.</p>
+  </div>
+
+  <div class="commit-grid reveal">
+    <div class="commit-card">
+      <div class="commit-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+      <h4>Regular Security Reviews</h4>
+      <p>Our security policies and procedures are reviewed regularly and updated to reflect emerging threats, new vulnerabilities, and changes to the platform.</p>
+    </div>
+    <div class="commit-card">
+      <div class="commit-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h4>Security Assessments</h4>
+      <p>We conduct proactive security assessments across the platform, informed by fintech-grade engineering practices and real-world threat intelligence.</p>
+    </div>
+    <div class="commit-card">
+      <div class="commit-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <h4>Industry Best Practices</h4>
+      <p>Our architecture follows recognised best practices for cloud security, application security, and data protection — the same standards applied in regulated financial services.</p>
+    </div>
+    <div class="commit-card">
+      <div class="commit-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h4>Fintech-Grade Engineering</h4>
+      <p>Led by a CTO who is CEO of a $30M fintech company, our security mindset is drawn from industries where the cost of failure is measured in more than just downtime.</p>
+    </div>
+    <div class="commit-card">
+      <div class="commit-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <h4>Transparent Posture</h4>
+      <p>We are transparent about what we do and do not claim. We adhere to best practices and work continuously toward higher standards — without overstating our position.</p>
+    </div>
+    <div class="commit-card">
+      <div class="commit-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h4>Client-First Data Ethics</h4>
+      <p>Law firm data is treated with the same care as a confidential matter. We never use client data for purposes beyond operating the platform, and we provide full data portability on request.</p>
+    </div>
+  </div>
+
+  <!-- COMPLIANCE BAND -->
+  <div class="compliance-band reveal">
+    <div>
+      <h3>Regulatory Alignment</h3>
+      <p>Yao is dedicated to complying with relevant data protection regulations across the jurisdictions we operate in, including the <strong style="color:var(--text)">General Data Protection Regulation (GDPR)</strong> in the UK and applicable Australian privacy legislation. Our cloud infrastructure, data handling, and access policies are designed to support the compliance obligations of the law firms that use our platform.</p>
+      <p style="margin-top:10px;font-size:13px;color:var(--text-dim)">Security questions? Contact us at <a href="mailto:contact@yaotechnology.com" style="color:var(--teal);text-decoration:none">contact@yaotechnology.com</a></p>
+    </div>
+    <div class="gdpr-badge">
+      <span>GDPR</span>
+      <span>Aligned</span>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="footer-left">© 2026 YAO Technology &nbsp;·&nbsp; Park House, Horsham, West Sussex</div>
+  <div class="footer-right">
+    <a href="https://yaotechnology.com">yaotechnology.com</a>
+    <a href="mailto:contact@yaotechnology.com">contact@yaotechnology.com</a>
+    <a href="tel:+442038695545">0203 869 5545</a>
+  </div>
+</footer>
+
+<script>
+/* ── Canvas: animated grid + floating particles ── */
+(function(){
+  const c = document.getElementById('bg-canvas');
+  const ctx = c.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',resize);
+
+  function Particle(){
+    this.x=Math.random()*W;
+    this.y=Math.random()*H;
+    this.vx=(Math.random()-.5)*0.3;
+    this.vy=(Math.random()-.5)*0.3;
+    this.r=Math.random()*1.5+0.5;
+    this.alpha=Math.random()*0.4+0.1;
+  }
+  for(let i=0;i<70;i++) particles.push(new Particle());
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // Grid
+    ctx.strokeStyle='rgba(9,181,181,0.04)';
+    ctx.lineWidth=1;
+    const gs=80;
+    for(let x=0;x<W;x+=gs){
+      ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+    }
+    for(let y=0;y<H;y+=gs){
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+    }
+
+    // Particles + connections
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(9,181,181,${p.alpha})`;
+      ctx.fill();
+    });
+    particles.forEach((a,i)=>{
+      for(let j=i+1;j<particles.length;j++){
+        const b=particles[j];
+        const d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(9,181,181,${0.06*(1-d/120)})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── Accordion ── */
+function toggle(head){
+  const pillar = head.parentElement;
+  const wasOpen = pillar.classList.contains('open');
+  document.querySelectorAll('.pillar').forEach(p=>p.classList.remove('open'));
+  if(!wasOpen) pillar.classList.add('open');
+}
+
+/* ── Scroll reveal ── */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

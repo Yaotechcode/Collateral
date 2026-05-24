@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAO Technology — Training &amp; Adoption</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:     #0D394D;
+  --navy-mid: #0D2A3A;
+  --blue:     #0186B0;
+  --blue-hov: #027FA7;
+  --teal:     #09B5B5;
+  --border:   #E1E5EF;
+  --bg:       #EBF2F3;
+  --bg-page:  #FCFDFF;
+  --text:     #0D394D;
+  --text-mid: #374151;
+  --text-dim: #6B7280;
+  --muted:    #919EAB;
+  --shadow:   0px 8px 25px rgba(79,140,172,0.12);
+  --shadow-hov: 0px 16px 36px rgba(79,140,172,0.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg-page);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  background:var(--navy);
+  padding:16px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(0,0,0,0.15);
+}
+.nav-left{display:flex;align-items:center;gap:20px}
+.nav-logo{height:32px;width:auto}
+.nav-back{color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;font-weight:500;transition:color .2s}
+.nav-back:hover{color:#fff}
+.dl-btn{
+  background:var(--blue);color:#fff;border:none;border-radius:6px;
+  padding:10px 20px;font-size:12px;font-weight:600;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  box-shadow:0px 8px 16px rgba(11,132,197,0.24);
+  transition:background .2s;
+}
+.dl-btn:hover{background:var(--blue-hov)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--navy);
+  padding:76px 52px 68px;
+  color:#fff;
+  min-height:320px;
+  display:flex;align-items:center;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;animation:pulse 9s ease-in-out infinite}
+.orb-1{width:500px;height:500px;background:var(--blue);top:-140px;right:-60px;animation-delay:0s}
+.orb-2{width:360px;height:360px;background:var(--teal);bottom:-100px;left:5%;animation-delay:2.5s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1) translateY(-16px)}}
+
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(1,134,176,0.25);
+  border:1px solid rgba(1,134,176,0.4);
+  border-radius:3px;padding:4px 12px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:#79C7D8;margin-bottom:20px;
+}
+.hero h1{font-size:42px;font-weight:700;line-height:1.15;margin-bottom:16px}
+.hero h1 span{color:var(--teal)}
+.hero-sub{font-size:16px;opacity:.8;max-width:560px;line-height:1.75}
+
+/* ── PHILOSOPHY BAND ── */
+.philosophy{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);
+  padding:36px 52px;position:relative;overflow:hidden;
+}
+.philosophy::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.philosophy-inner{
+  position:relative;z-index:1;
+  max-width:960px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+}
+.philosophy-text p{font-size:16px;color:#fff;line-height:1.75;opacity:.95}
+.philosophy-text p+p{margin-top:12px}
+.philosophy-stat-row{display:flex;gap:20px;flex-wrap:wrap}
+.philosophy-stat{
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px;padding:18px 22px;flex:1;min-width:120px;text-align:center;
+  backdrop-filter:blur(8px);
+}
+.philosophy-stat-num{font-size:26px;font-weight:700;color:#fff}
+.philosophy-stat-lbl{font-size:11px;color:rgba(255,255,255,.75);margin-top:2px;font-weight:500}
+
+/* ── CONTENT ── */
+.content{max-width:960px;margin:0 auto;padding:60px 52px}
+.section{margin-bottom:64px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-bar{width:4px;height:32px;background:var(--blue);border-radius:2px;flex-shrink:0}
+.section h2{font-size:21px;font-weight:600;color:var(--navy);line-height:24px}
+.section>p{font-size:15px;color:var(--text-mid);line-height:1.75;margin-bottom:14px}
+
+/* ── TRAIN-THE-TRAINER HIGHLIGHT ── */
+.ttt-callout{
+  background:var(--navy);
+  border-radius:10px;padding:32px 36px;
+  margin:0 0 28px;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;
+}
+.ttt-callout::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.ttt-icon-wrap{
+  width:52px;height:52px;border-radius:10px;
+  background:rgba(9,181,181,0.15);
+  border:1px solid rgba(9,181,181,0.3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ttt-icon-wrap svg{width:24px;height:24px;stroke:#09B5B5;fill:none;stroke-width:1.8}
+.ttt-callout h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px}
+.ttt-callout p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;margin:0}
+.ttt-callout p+p{margin-top:8px}
+.ttt-callout strong{color:#79C7D8}
+
+/* ── PACKAGES ── */
+.pkg-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;margin-top:24px;
+  box-shadow:var(--shadow);
+}
+.pkg{
+  padding:28px 24px;background:#fff;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;
+  transition:background .2s;
+}
+.pkg:last-child{border-right:none}
+.pkg:hover{background:#F7F9F9}
+.pkg-accent{
+  position:absolute;top:0;left:0;right:0;height:4px;
+}
+.pkg:nth-child(1) .pkg-accent{background:var(--bg);}
+.pkg:nth-child(2) .pkg-accent{background:var(--blue);}
+.pkg:nth-child(3) .pkg-accent{background:var(--teal);}
+.pkg-badge{
+  display:inline-block;font-size:10px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:3px;width:fit-content;
+}
+.pkg:nth-child(2) .pkg-badge{background:rgba(1,134,176,0.1);color:var(--blue)}
+.pkg:nth-child(3) .pkg-badge{background:rgba(9,181,181,0.12);color:var(--teal)}
+.pkg:nth-child(1) .pkg-badge{background:var(--bg);color:var(--muted)}
+.pkg-name{font-size:17px;font-weight:700;color:var(--navy)}
+.pkg-hours{font-size:30px;font-weight:700;color:var(--blue);line-height:1}
+.pkg-hours span{font-size:14px;font-weight:400;color:var(--text-dim)}
+.pkg>p{font-size:13px;color:var(--text-dim);line-height:1.6;margin:0}
+.pkg ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pkg ul li{
+  font-size:13px;color:var(--text-mid);
+  padding-left:18px;position:relative;line-height:1.5;
+}
+.pkg ul li::before{
+  content:'';position:absolute;left:0;top:6px;
+  width:6px;height:6px;border-radius:50%;background:var(--teal);
+}
+.pkg-note{
+  font-size:12px;color:var(--muted);font-style:italic;
+  padding-top:8px;border-top:1px solid var(--border);margin-top:auto;
+}
+
+/* ── MORE HOURS NOTE ── */
+.more-hours{
+  margin-top:20px;
+  background:rgba(1,134,176,0.06);
+  border:1px solid rgba(1,134,176,0.2);
+  border-radius:8px;padding:18px 22px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.more-hours-icon{
+  width:32px;height:32px;border-radius:6px;
+  background:rgba(1,134,176,0.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.more-hours-icon svg{width:15px;height:15px;stroke:var(--blue);fill:none;stroke-width:2}
+.more-hours p{font-size:13px;color:var(--text-mid);line-height:1.65;margin:0}
+.more-hours strong{color:var(--navy)}
+
+/* ── CONFIGURATION ── */
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.config-card{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.config-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  border-radius:8px 8px 0 0;
+}
+.config-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hov)}
+.config-icon{
+  width:38px;height:38px;border-radius:7px;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+}
+.config-icon svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:1.8}
+.config-card h4{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:7px}
+.config-card p{font-size:13px;color:var(--text-dim);line-height:1.65;margin:0}
+
+/* ── EXTRA DAYS CALLOUT ── */
+.extra-days{
+  margin-top:24px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;padding:28px 32px;
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+}
+.extra-days h4{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.extra-days p{font-size:14px;color:var(--text-mid);line-height:1.7;margin-bottom:10px}
+.extra-days p:last-of-type{margin-bottom:0}
+.extra-days strong{color:var(--blue)}
+.extra-days-badge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100px;text-align:center;flex-shrink:0;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:16px 12px;
+}
+.extra-days-badge-label{font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.extra-days-badge-val{font-size:14px;font-weight:700;color:var(--blue);line-height:1.3}
+
+/* ── FLOORWALKING ── */
+.floor-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:20px;
+}
+.floor-card{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:22px 20px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;gap:10px;
+}
+.floor-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hov)}
+.floor-tag{
+  display:inline-block;font-size:10px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:3px;width:fit-content;
+  background:rgba(9,181,181,0.12);color:var(--teal);
+  border:1px solid rgba(9,181,181,0.25);
+}
+.floor-tag.onsite{background:rgba(1,134,176,0.1);color:var(--blue);border-color:rgba(1,134,176,0.2)}
+.floor-card h3{font-size:14px;font-weight:600;color:var(--navy)}
+.floor-card p{font-size:13px;color:var(--text-dim);line-height:1.6;margin:0}
+.floor-note{
+  margin-top:16px;font-size:13px;color:var(--muted);
+  padding:12px 16px;background:var(--bg);border-radius:6px;
+}
+
+/* ── ETHOS BANNER ── */
+.ethos-banner{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;padding:28px 32px;
+  margin-bottom:64px;
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;
+  position:relative;overflow:hidden;
+}
+.ethos-banner::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--blue),var(--teal));
+  border-radius:10px 0 0 10px;
+}
+.ethos-ql{
+  font-size:48px;line-height:1;color:var(--teal);font-family:Georgia,serif;
+  margin-top:-6px;flex-shrink:0;opacity:.4;
+}
+.ethos-banner blockquote{
+  font-size:16px;font-weight:500;color:var(--navy);
+  line-height:1.7;font-style:italic;margin-bottom:12px;
+}
+.ethos-banner cite{
+  font-size:13px;color:var(--muted);font-style:normal;font-weight:500;
+}
+.ethos-banner cite strong{color:var(--blue)}
+
+/* ── SUPPORT SECTION ── */
+.support-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:20px;
+}
+.support-card{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:22px 20px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;gap:10px;
+}
+.support-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hov)}
+.support-icon{
+  width:38px;height:38px;border-radius:7px;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.support-icon svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:1.8}
+.support-card h4{font-size:14px;font-weight:600;color:var(--navy)}
+.support-card p{font-size:13px;color:var(--text-dim);line-height:1.65;margin:0}
+
+.support-platform{
+  margin-top:24px;
+  background:var(--navy);
+  border-radius:10px;padding:28px 32px;
+  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.support-platform::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.support-platform h4{font-size:16px;font-weight:700;color:#fff;margin-bottom:10px}
+.support-platform p{font-size:14px;color:rgba(255,255,255,.72);line-height:1.7;margin-bottom:8px}
+.support-platform p:last-of-type{margin-bottom:0}
+.support-platform strong{color:#79C7D8}
+.support-pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.support-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(9,181,181,0.12);
+  border:1px solid rgba(9,181,181,0.25);
+  border-radius:20px;padding:4px 11px;
+  font-size:11px;font-weight:600;color:#79C7D8;
+  white-space:nowrap;
+}
+.support-pill svg{width:10px;height:10px;stroke:#09B5B5;fill:none;stroke-width:2.5}
+.support-platform-icon{
+  width:72px;height:72px;border-radius:12px;
+  background:rgba(9,181,181,0.1);
+  border:1px solid rgba(9,181,181,0.25);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.support-platform-icon svg{width:32px;height:32px;stroke:#09B5B5;fill:none;stroke-width:1.5}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);color:rgba(255,255,255,.55);
+  text-align:center;padding:26px 52px;font-size:13px;
+}
+footer a{color:var(--teal);text-decoration:none}
+
+@media(max-width:768px){
+  nav,.hero,.content,footer{padding-left:20px;padding-right:20px}
+  .philosophy{padding:28px 20px}
+  .philosophy-inner{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .pkg-grid{grid-template-columns:1fr}
+  .pkg{border-right:none;border-bottom:1px solid var(--border)}
+  .pkg:last-child{border-bottom:none}
+  .config-grid{grid-template-columns:1fr}
+  .floor-grid{grid-template-columns:1fr}
+  .extra-days{grid-template-columns:1fr}
+  .extra-days-badge{display:none}
+  .support-grid{grid-template-columns:1fr}
+  .support-platform{grid-template-columns:1fr}
+  .support-platform-icon{display:none}
+  .ethos-banner{grid-template-columns:1fr}
+  .ethos-ql{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <svg class="nav-logo" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" id="tn1"/>
+        <linearGradient x1="15%" y1="65%" x2="85%" y2="1%" id="tng">
+          <stop stop-color="#00889D" offset="0%"/><stop stop-color="#56BDB9" offset="100%"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(0.379,0.302)">
+        <g transform="translate(71.01,10.474)" fill="#ffffff">
+          <path d="M13.5,36.99 C12.023,37.96 9.971,38.45 7.343,38.45 C6.55,38.45 5.768,38.42 4.994,38.37 C4.219,38.31 3.436,38.25 2.645,38.18 L2.645,31.86 C3.365,31.93 4.103,32 4.859,32.08 C5.615,32.15 6.371,32.17 7.127,32.13 C8.134,32.02 8.883,31.63 9.368,30.94 C9.854,30.26 10.098,29.5 10.098,28.67 L0,0.76 L8.153,0.76 L14.472,19.87 L14.579,19.87 L20.682,0.76 L28.619,0.76 L16.955,32.13 C16.127,34.4 14.976,36.02 13.5,36.99"/>
+          <path d="M47.599,15.012 C47.276,15.301 46.87,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.26,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.07,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.07,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.03,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.24,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.02,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.12,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+          <path d="M67.335,18.009 C67.551,19.071 67.92,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.91,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.91,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.92,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.51,1.755 83.03,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.03,26.686 81.51,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+        </g>
+        <mask id="tnm" fill="white"><use xlink:href="#tn1"/></mask>
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" fill="url(#tng)" mask="url(#tnm)"/>
+      </g>
+    </svg>
+  </div>
+  <a class="dl-btn" download="Yao-Training-And-Adoption.html" href="/collateral/training-and-adoption">↓ Download</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Training, Adoption &amp; Support
+    </div>
+    <h1>Built by lawyers.<br><span>Supported like it.</span></h1>
+    <p class="hero-sub">We know first-hand what it feels like to be let down by a practice management provider's support. That experience is exactly why support is central to what we do — not an afterthought. From structured training to built-in knowledge tools, we are committed to never letting our industry down the way we were.</p>
+  </div>
+</div>
+
+<!-- PHILOSOPHY BAND -->
+<div class="philosophy">
+  <div class="philosophy-inner">
+    <div class="philosophy-text">
+      <p>Yao was built by lawyers who experienced first-hand how poor support from practice management providers creates real operational risk for law firms, and deep frustration for staff. That experience is part of our DNA — and it is why we treat support, knowledge, and training as a core product commitment, not an add-on.</p>
+      <p>Our training programme is built around a train-the-trainer model: equipping your own people to drive adoption across the firm, backed by built-in support tools and a team who genuinely understand legal practice.</p>
+    </div>
+    <div class="philosophy-stat-row">
+      <div class="philosophy-stat">
+        <div class="philosophy-stat-num">3</div>
+        <div class="philosophy-stat-lbl">Training packages</div>
+      </div>
+      <div class="philosophy-stat">
+        <div class="philosophy-stat-num">21–41</div>
+        <div class="philosophy-stat-lbl">Hours included</div>
+      </div>
+      <div class="philosophy-stat">
+        <div class="philosophy-stat-num">Built-in</div>
+        <div class="philosophy-stat-lbl">Support &amp; help system</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- BY LAWYERS ETHOS BANNER -->
+  <div class="ethos-banner reveal">
+    <div class="ethos-ql">&ldquo;</div>
+    <div>
+      <blockquote>As lawyers ourselves, we have been on the wrong end of inadequate practice management support — the kind that leaves you stranded mid-matter. That experience is one of the reasons Yao exists, and it is why we hold ourselves to a different standard. Support is not a helpdesk ticket category for us. It is a core part of what we built.</blockquote>
+      <cite>Col Secomb | CEO &amp; former managing partner &nbsp;·&nbsp; <strong>Built by lawyers, for lawyers</strong></cite>
+    </div>
+  </div>
+
+  <!-- TRAINING PHILOSOPHY -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Our Training Philosophy</h2>
+    </div>
+
+    <div class="ttt-callout">
+      <div class="ttt-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div>
+        <h3>Train-the-Trainer: Our core approach</h3>
+        <p>All of our training packages are built around a <strong>train-the-trainer model</strong>. The hours included in each package are designed to fully equip your super-users and internal trainers with the knowledge, materials, and confidence they need to train the rest of your firm themselves.</p>
+        <p>This approach gives your firm lasting independence — your trainers understand the system deeply, can support colleagues on an ongoing basis, onboard new starters, and adapt as your workflows evolve. It is a more durable and cost-effective foundation than firm-wide sessions delivered solely by us.</p>
+      </div>
+    </div>
+
+    <p>Our Advanced and Comprehensive packages include enough training hours to support some direct end-user training in addition to super-user development — but the primary scope and structure of every package is the train-the-trainer model. Where a firm requires us to directly train a larger number of end users, <strong>additional hours can always be provided</strong> — these can be specifically agreed with us and quoted for separately.</p>
+  </div>
+
+  <!-- PACKAGES -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Training Packages</h2>
+    </div>
+    <p>Choose one training package for your implementation. All packages are centred on building capability in your super-users and designated trainers, with role-based coverage and quick-reference materials included as standard.</p>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <div class="pkg-accent"></div>
+        <div class="pkg-badge">Foundation</div>
+        <div class="pkg-name">Basic</div>
+        <div class="pkg-hours">21 <span>hours</span></div>
+        <p>Ideal for smaller firms with straightforward workflows or firms replacing a similar legacy system. Covers core Yao functionality delivered to your super-user team.</p>
+        <ul>
+          <li>Super-user &amp; trainer programme</li>
+          <li>Matter and client management</li>
+          <li>Time recording and billing</li>
+          <li>Document management</li>
+          <li>Quick-reference guides</li>
+        </ul>
+        <div class="pkg-note">End-user training delivered by your trained super-users. Additional direct end-user hours available by arrangement.</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-accent"></div>
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-name">Advanced</div>
+        <div class="pkg-hours">31 <span>hours</span></div>
+        <p>Our most popular package. Adds deeper workflow training, trust accounting, and extended super-user coverage, plus hours that can support some direct end-user training.</p>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>Trust/Client accounting module</li>
+          <li>Reporting and dashboards</li>
+          <li>Extended super-user sessions</li>
+          <li>Management / partner session</li>
+          <li>Scope for some end-user delivery</li>
+        </ul>
+        <div class="pkg-note">Includes capacity for limited direct end-user training. Larger end-user programmes available at day rate.</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-accent"></div>
+        <div class="pkg-badge">Full Coverage</div>
+        <div class="pkg-name">Comprehensive</div>
+        <div class="pkg-hours">41 <span>hours</span></div>
+        <p>Full training coverage for larger or more complex firms. Includes Xero integration, advanced BI and reporting, and the broadest scope for direct end-user support.</p>
+        <ul>
+          <li>Everything in Advanced</li>
+          <li>Xero integration training</li>
+          <li>Advanced reporting &amp; BI</li>
+          <li>Multiple super-user sessions</li>
+          <li>Train-the-trainer focus sessions</li>
+          <li>Best scope for end-user delivery</li>
+        </ul>
+        <div class="pkg-note">Our most comprehensive programme. Still structured around train-the-trainer; additional end-user hours available at day rate.</div>
+      </div>
+    </div>
+
+    <div class="more-hours">
+      <div class="more-hours-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <p><strong>Need more training hours?</strong> We are always happy to provide additional training days to support direct end-user delivery at whatever scale your firm requires. These are agreed and quoted for specifically — speak to your implementation contact or reach out to us at <a href="mailto:contact@yaotechnology.com" style="color:var(--blue);text-decoration:none">contact@yaotechnology.com</a>.</p>
+    </div>
+  </div>
+
+  <!-- CONFIGURATION & WORKFLOWS -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Configuration, Workflows &amp; Precedents</h2>
+    </div>
+    <p>Every Yao implementation includes core project configuration as part of the standard package — and our training covers how to build and manage workflows, forms, and precedents so your team can do this themselves.</p>
+
+    <div class="config-grid">
+      <div class="config-card">
+        <div class="config-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h4>Core Configuration Included</h4>
+        <p>All packages include foundational project configuration — setting up your firm, users, matters, and the core structure of the system. We work with you to get Yao configured to your requirements before go-live.</p>
+      </div>
+      <div class="config-card">
+        <div class="config-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h4>Workflow &amp; Form Training</h4>
+        <p>We train your super-users to build and manage workflows, dynamic forms, and document precedents using Yao's no-code tools — so your team is self-sufficient from day one, without ongoing dependency on us.</p>
+      </div>
+      <div class="config-card">
+        <div class="config-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        </div>
+        <h4>Precedent &amp; Document Setup</h4>
+        <p>A handful of document templates and precedents are set up as part of your implementation. Your trained super-users learn how to extend and maintain these themselves, applying your house styles and matter-type requirements.</p>
+      </div>
+      <div class="config-card">
+        <div class="config-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <h4>Train-the-Trainer for Configuration</h4>
+        <p>Just as with end-user training, our configuration support follows a train-the-trainer philosophy: we equip your people to own and develop the system independently, rather than creating a long-term reliance on Yao for every change.</p>
+      </div>
+    </div>
+
+    <div class="extra-days">
+      <div>
+        <h4>Additional Implementation Days — Available on Request</h4>
+        <p>Where a firm needs hands-on assistance building additional workflows, precedents, form templates, or more complex configuration beyond what is covered in the standard implementation, we are very happy to provide <strong>extra implementation days as an additional service</strong>.</p>
+        <p>These days can typically be requested and scoped as part of your initial quote, or at any point by contacting us directly. Additional implementation work is charged at our standard <strong>day rate</strong> and scoped specifically to your requirements. Contact us at <a href="mailto:contact@yaotechnology.com" style="color:var(--blue);text-decoration:none">contact@yaotechnology.com</a> or speak to your implementation manager to discuss.</p>
+      </div>
+      <div class="extra-days-badge">
+        <div class="extra-days-badge-label">Available at</div>
+        <div class="extra-days-badge-val">Day Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOORWALKING -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Floorwalking Support (Post Go-Live)</h2>
+    </div>
+    <p>Floorwalking places a Yao trainer alongside your team — in person or remotely — during your first days on the live system. It is the single most effective way to accelerate adoption, build confidence quickly, and prevent issues forming early.</p>
+
+    <div class="floor-grid">
+      <div class="floor-card">
+        <div class="floor-tag">Remote</div>
+        <h3>Remote Floorwalking</h3>
+        <p>A dedicated Yao trainer available via video call throughout the working day. Ideal for distributed teams or firms comfortable with remote support.</p>
+      </div>
+      <div class="floor-card">
+        <div class="floor-tag onsite">On-Site</div>
+        <h3>On-Site — 1 Trainer</h3>
+        <p>One Yao trainer on-site for the full working day. Can cover all areas of the office and handle real-time questions as they arise across teams.</p>
+      </div>
+      <div class="floor-card">
+        <div class="floor-tag onsite">On-Site</div>
+        <h3>On-Site — 2 Trainers</h3>
+        <p>Two Yao trainers on-site simultaneously. Recommended for larger offices or firms running multiple practice areas in parallel at go-live.</p>
+      </div>
+    </div>
+    <p class="floor-note">Floorwalking is charged per day with a minimum of 2 days. Most firms book 3–5 days for go-live week. Contact us to discuss what's right for your firm.</p>
+  </div>
+
+  <!-- ONGOING SUPPORT -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Ongoing Support &amp; Knowledge</h2>
+    </div>
+    <p>Training gets your team started. What keeps them confident and productive day-to-day is access to great support — and that is built directly into Yao. We have invested in modern support infrastructure because we know from practice how much it matters when something is unclear or time is short.</p>
+
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="support-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h4>Built-In Knowledge Base</h4>
+        <p>A comprehensive library of guides, how-tos, and reference material is accessible directly within Yao — searchable and filterable so users can find what they need without leaving the platform.</p>
+      </div>
+      <div class="support-card">
+        <div class="support-icon">
+          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <h4>Video Tutorials</h4>
+        <p>Step-by-step video guides cover key workflows and features, giving users a visual walkthrough when written guides are not enough. Available on demand, whenever they need them.</p>
+      </div>
+      <div class="support-card">
+        <div class="support-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h4>AI Support Assistant</h4>
+        <p>An AI-powered chatbot is available within Yao to answer questions, surface relevant guidance, and help users navigate the platform — available any time, without waiting for a human response.</p>
+      </div>
+    </div>
+
+    <div class="support-platform">
+      <div>
+        <h4>Support built into the platform — not bolted on</h4>
+        <p>Everything your team needs to get help is available from within Yao itself. Users can <strong>raise support tickets</strong>, <strong>search the knowledge base</strong>, <strong>ask the AI assistant</strong>, and <strong>browse video guides</strong> — all without switching context or opening a separate portal.</p>
+        <p>This is what modern legal software support should look like: immediate, accessible, and designed for people who have matters to run and clients to serve. We are proud of what we have built here, and we will keep improving it.</p>
+        <div class="support-pill-row">
+          <span class="support-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Ticket raising in-platform</span>
+          <span class="support-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Searchable knowledge base</span>
+          <span class="support-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Video tutorials on demand</span>
+          <span class="support-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> AI chatbot assistant</span>
+          <span class="support-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Filter &amp; browse by topic</span>
+          <span class="support-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Telephone helpdesk</span>
+        </div>
+      </div>
+      <div class="support-platform-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'), i*60);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

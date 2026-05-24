@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAO Technology — Subscription &amp; TCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:      #0D394D;
+  --blue:      #0186B0;
+  --blue-hov:  #027FA7;
+  --teal:      #09B5B5;
+  --border:    #E1E5EF;
+  --bg:        #EBF2F3;
+  --bg-page:   #FCFDFF;
+  --text:      #0D394D;
+  --text-mid:  #374151;
+  --text-dim:  #6B7280;
+  --muted:     #919EAB;
+  --shadow:    0px 8px 25px rgba(79,140,172,0.11);
+  --shadow-hov:0px 16px 36px rgba(79,140,172,0.18);
+  --yellow:    #E4CB72;
+  --orange:    #E49060;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg-page);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  background:var(--navy);padding:16px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(0,0,0,0.15);
+}
+.nav-left{display:flex;align-items:center;gap:20px}
+.nav-logo{height:32px;width:auto}
+.nav-back{color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;font-weight:500;transition:color .2s}
+.nav-back:hover{color:#fff}
+.dl-btn{
+  background:var(--blue);color:#fff;border:none;border-radius:6px;
+  padding:10px 20px;font-size:12px;font-weight:600;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  box-shadow:0px 8px 16px rgba(11,132,197,0.24);transition:background .2s;
+}
+.dl-btn:hover{background:var(--blue-hov)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--navy);
+  padding:80px 52px 72px;color:#fff;
+  min-height:340px;display:flex;align-items:center;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;animation:pulse 9s ease-in-out infinite}
+.orb-1{width:520px;height:520px;background:var(--teal);top:-160px;right:-80px;animation-delay:0s}
+.orb-2{width:380px;height:380px;background:var(--blue);bottom:-110px;left:8%;animation-delay:2.5s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1) translateY(-16px)}}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(9,181,181,0.18);border:1px solid rgba(9,181,181,0.35);
+  border-radius:3px;padding:4px 12px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:#79C7D8;margin-bottom:20px;
+}
+.hero h1{font-size:44px;font-weight:700;line-height:1.12;margin-bottom:16px}
+.hero h1 span{color:var(--teal)}
+.hero-sub{font-size:16px;opacity:.8;max-width:560px;line-height:1.75}
+
+/* ── ETHOS BAND ── */
+.ethos-band{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);
+  padding:40px 52px;position:relative;overflow:hidden;
+}
+.ethos-band::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.ethos-inner{
+  position:relative;z-index:1;
+  max-width:960px;margin:0 auto;
+  display:flex;flex-direction:row;gap:36px;align-items:flex-start;
+}
+.ethos-text{flex:1;min-width:0}
+.ethos-text p{font-size:15px;color:#fff;line-height:1.75;opacity:.95}
+.ethos-text p+p{margin-top:12px}
+.ethos-text p strong{font-weight:700;opacity:1}
+.ethos-mission{
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:20px 24px;text-align:center;
+  backdrop-filter:blur(8px);width:220px;flex-shrink:0;
+}
+.ethos-mission-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);margin-bottom:8px}
+.ethos-mission-text{font-size:13px;font-weight:600;color:#fff;line-height:1.55}
+
+/* ── CONTENT ── */
+.content{max-width:960px;margin:0 auto;padding:60px 52px}
+.section{margin-bottom:64px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-bar{width:4px;height:32px;background:var(--blue);border-radius:2px;flex-shrink:0}
+.section h2{font-size:21px;font-weight:600;color:var(--navy);line-height:24px}
+.section>p{font-size:15px;color:var(--text-mid);line-height:1.75;margin-bottom:14px}
+
+/* ── PRICE GUARANTEE – hero box ── */
+.guarantee-hero{
+  background:var(--navy);border-radius:12px;
+  padding:36px 40px;margin-top:8px;
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.guarantee-hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.guarantee-hero h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:12px}
+.guarantee-hero p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:10px}
+.guarantee-hero p:last-of-type{margin-bottom:0}
+.guarantee-hero strong{color:#79C7D8}
+.guarantee-badge-wrap{display:flex;flex-direction:column;gap:14px;flex-shrink:0}
+.guarantee-badge{
+  background:rgba(9,181,181,.12);border:1px solid rgba(9,181,181,.3);
+  border-radius:10px;padding:18px 22px;text-align:center;min-width:110px;
+}
+.guarantee-badge-num{font-size:28px;font-weight:700;color:var(--teal);line-height:1}
+.guarantee-badge-lbl{font-size:10px;color:rgba(255,255,255,.55);text-transform:uppercase;
+  letter-spacing:.06em;margin-top:4px;font-weight:500}
+.guarantee-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.g-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(9,181,181,.12);border:1px solid rgba(9,181,181,.25);
+  border-radius:20px;padding:4px 11px;font-size:11px;font-weight:600;color:#79C7D8;
+}
+.g-pill svg{width:10px;height:10px;stroke:#09B5B5;fill:none;stroke-width:2.5}
+
+/* ── INCLUDED GRID ── */
+.included-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:18px;margin-top:24px;
+}
+.inc-card{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:20px;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.inc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.inc-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hov)}
+.inc-icon{
+  width:34px;height:34px;border-radius:7px;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.inc-icon svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:1.8}
+.inc-body h3{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.inc-body p{font-size:12px;color:var(--text-dim);line-height:1.55;margin:0}
+
+/* ── TCO TABLE ── */
+.tco-table-wrap{
+  margin-top:24px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);box-shadow:var(--shadow);
+}
+table{width:100%;border-collapse:collapse}
+thead th{
+  background:var(--navy);color:#fff;
+  padding:13px 18px;text-align:left;font-size:13px;font-weight:600;
+}
+tbody td{
+  padding:13px 18px;border-bottom:1px solid var(--border);
+  font-size:14px;color:var(--text-mid);
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#F7F9F9}
+tbody tr.featured td{background:rgba(1,134,176,0.05)}
+td.num{font-weight:600;color:var(--blue)}
+.tco-note{
+  margin-top:14px;font-size:13px;color:var(--muted);
+  padding:12px 16px;background:var(--bg);border-radius:6px;
+}
+
+/* ── TCO SAVINGS ── */
+.savings-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px;
+}
+.saving-card{
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  padding:22px 20px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+}
+.saving-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.saving-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hov)}
+.saving-icon{
+  width:38px;height:38px;border-radius:7px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.saving-icon svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:1.8}
+.saving-card h4{font-size:14px;font-weight:600;color:var(--navy)}
+.saving-card p{font-size:13px;color:var(--text-dim);line-height:1.65;margin:0}
+.saving-card .saving-highlight{
+  font-size:12px;font-weight:600;color:var(--teal);
+  background:rgba(9,181,181,0.1);border:1px solid rgba(9,181,181,.2);
+  border-radius:4px;padding:4px 8px;display:inline-block;margin-top:4px;width:fit-content;
+}
+
+/* ── PRODUCTIVITY CALLOUT ── */
+.productivity{
+  background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:28px 32px;box-shadow:var(--shadow);margin-top:24px;
+  display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+}
+.productivity-stat{
+  background:var(--navy);border-radius:10px;
+  padding:20px 24px;text-align:center;flex-shrink:0;min-width:120px;
+}
+.productivity-stat-num{font-size:32px;font-weight:700;color:var(--teal);line-height:1}
+.productivity-stat-lbl{font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.4}
+.productivity h4{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.productivity p{font-size:14px;color:var(--text-mid);line-height:1.7;margin-bottom:8px}
+.productivity p:last-of-type{margin-bottom:0}
+.productivity strong{color:var(--blue)}
+
+/* ── PRICING ETHOS ── */
+.pricing-ethos{
+  background:var(--navy);border-radius:10px;
+  padding:32px 36px;margin-top:8px;
+  display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;
+  position:relative;overflow:hidden;
+}
+.pricing-ethos::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.pricing-ethos-ql{
+  font-size:56px;line-height:1;color:rgba(9,181,181,.25);
+  font-family:Georgia,serif;margin-top:-8px;flex-shrink:0;
+}
+.pricing-ethos blockquote{
+  font-size:16px;font-weight:500;color:#fff;
+  line-height:1.75;font-style:italic;margin-bottom:12px;
+}
+.pricing-ethos cite{font-size:13px;color:rgba(255,255,255,.5);font-style:normal;font-weight:500}
+.pricing-ethos cite strong{color:#79C7D8}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);border-top:1px solid rgba(9,181,181,0.15);padding:0}
+.footer-inner{
+  max-width:960px;margin:0 auto;padding:40px 52px 32px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;
+}
+.footer-brand-tagline{font-size:12px;color:rgba(255,255,255,.42);line-height:1.6;margin-top:10px;max-width:200px}
+.footer-col h5{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);margin-bottom:14px;
+}
+.footer-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,.6);text-decoration:none;
+  margin-bottom:8px;transition:color .2s;
+}
+.footer-col a:hover{color:var(--teal)}
+.footer-col span{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;color:rgba(255,255,255,.6);margin-bottom:8px;
+}
+.footer-col span svg{width:13px;height:13px;stroke:var(--teal);fill:none;stroke-width:2;flex-shrink:0}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:16px 52px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.footer-bottom span{font-size:12px;color:rgba(255,255,255,.28)}
+
+@media(max-width:768px){
+  nav,.hero,.content,footer,.ethos-band{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:30px}
+  .ethos-inner{flex-direction:column}
+  .ethos-mission{width:100%}
+  .guarantee-hero{grid-template-columns:1fr}
+  .guarantee-badge-wrap{flex-direction:row}
+  .savings-grid{grid-template-columns:1fr}
+  .productivity{grid-template-columns:1fr}
+  .pricing-ethos{grid-template-columns:1fr}
+  .pricing-ethos-ql{display:none}
+  .footer-inner{grid-template-columns:1fr;padding:32px 20px 24px}
+  .footer-bottom{padding:14px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <svg class="nav-logo" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" id="sc1"/>
+        <linearGradient x1="15%" y1="65%" x2="85%" y2="1%" id="scg">
+          <stop stop-color="#00889D" offset="0%"/><stop stop-color="#56BDB9" offset="100%"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(0.379,0.302)">
+        <g transform="translate(71.01,10.474)" fill="#ffffff">
+          <path d="M13.5,36.99 C12.023,37.96 9.971,38.45 7.343,38.45 C6.55,38.45 5.768,38.42 4.994,38.37 C4.219,38.31 3.436,38.25 2.645,38.18 L2.645,31.86 C3.365,31.93 4.103,32 4.859,32.08 C5.615,32.15 6.371,32.17 7.127,32.13 C8.134,32.02 8.883,31.63 9.368,30.94 C9.854,30.26 10.098,29.5 10.098,28.67 L0,0.76 L8.153,0.76 L14.472,19.87 L14.579,19.87 L20.682,0.76 L28.619,0.76 L16.955,32.13 C16.127,34.4 14.976,36.02 13.5,36.99"/>
+          <path d="M47.599,15.012 C47.276,15.301 46.87,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.26,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.07,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.07,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.03,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.24,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.02,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.12,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+          <path d="M67.335,18.009 C67.551,19.071 67.92,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.91,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.91,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.92,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.51,1.755 83.03,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.03,26.686 81.51,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+        </g>
+        <mask id="scm" fill="white"><use xlink:href="#sc1"/></mask>
+        <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" fill="url(#scg)" mask="url(#scm)"/>
+      </g>
+    </svg>
+  </div>
+  <a class="dl-btn" download="Yao-Subscription-TCO.html" href="/collateral/subscription-tco">↓ Download</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Subscription &amp; Total Cost of Ownership
+    </div>
+    <h1>Transparent pricing.<br><span>No surprises. Ever.</span></h1>
+    <p class="hero-sub">A single per-user subscription covers everything — the complete platform, all updates, and all support. Backed by a 5-year price guarantee on a 36-month contract and contracted uplift thereafter, because we believe law firms deserve to budget with confidence.</p>
+  </div>
+</div>
+
+<!-- ETHOS BAND -->
+<div class="ethos-band">
+  <div class="ethos-inner">
+    <div class="ethos-text">
+      <p>We price Yao the way we would want to be priced as lawyers. That is not a marketing line — it is how we actually set our licence fee. When we asked ourselves what would be a fair, sustainable price for a platform that genuinely transforms how a firm operates, we arrived at a number we would be comfortable paying ourselves. That is the number we charge.</p>
+      <p>We are part of this industry. We are not a tech vendor looking to extract the maximum from a captive market. <strong>Our vision is to be the most trusted legal technology platform</strong> — and transparent pricing is fundamental to earning that trust.</p>
+    </div>
+    <div class="ethos-mission">
+      <div class="ethos-mission-label">Our Vision</div>
+      <div class="ethos-mission-text">To be the trusted legal technology partner for mid-market law firms, built by those who've led them, enhancing the profession through thoughtful innovation.</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- PRICE GUARANTEE -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>The 5-Year Price Guarantee</h2>
+    </div>
+    <p>The single biggest source of frustration for law firms with technology vendors is unpredictable cost escalation. We have experienced it ourselves. Our response is a contractual commitment that removes that uncertainty entirely.</p>
+
+    <div class="guarantee-hero">
+      <div>
+        <h3>Lock your price for 5 years. Break the contract after 36 months.</h3>
+        <p>Yao guarantees your per-user subscription rate for <strong>5 full years</strong> from your go-live date. Your 36-month contract gives you the flexibility to move on after three years if you choose — but your price is protected for five. After the 5-year period, any increase is contractually capped at the <strong>lower of CPI or 5% per annum</strong>, whichever is less.</p>
+        <p>This means you can budget your technology spend accurately for years ahead, with no risk of a disproportionate renewal increase. No small print, no "subject to change" caveats. It is written into your agreement.</p>
+        <div class="guarantee-pills">
+          <span class="g-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Price fixed for 5 years</span>
+          <span class="g-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 36-month initial term</span>
+          <span class="g-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Break after 36 months</span>
+          <span class="g-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Post year 5: max CPI or 5% p.a.</span>
+          <span class="g-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> All modules included</span>
+          <span class="g-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> No hidden fees</span>
+        </div>
+      </div>
+      <div class="guarantee-badge-wrap">
+        <div class="guarantee-badge">
+          <div class="guarantee-badge-num">5</div>
+          <div class="guarantee-badge-lbl">Year price<br>guarantee</div>
+        </div>
+        <div class="guarantee-badge">
+          <div class="guarantee-badge-num">36</div>
+          <div class="guarantee-badge-lbl">Month initial<br>contract</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT'S INCLUDED -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Everything Included — One Price</h2>
+    </div>
+    <p>Yao is a single, fully integrated platform. One subscription covers your entire firm's access to the complete system.</p>
+    <div class="included-grid">
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="inc-body"><h3>Full Platform Access</h3><p>Matters, billing, trust accounting, CRM, document management, workflows, forms, and Xero integration — all included.</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="inc-body"><h3>Security &amp; Infrastructure</h3><p>Cloud hosting on AWS, data encryption at rest and in transit, role-based access control, and mulitiple daily backups.</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+        <div class="inc-body"><h3>Continuous Updates</h3><p>All product updates and new features released automatically — no upgrade projects, no additional charges.</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="inc-body"><h3>Built-In Support</h3><p>In-platform knowledge base, video tutorials, AI chatbot, ticket raising, and telephone helpdesk — all included.</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="inc-body"><h3>Account Management</h3><p>Dedicated account manager, quarterly reviews, and access to the Yao product roadmap throughout your subscription.</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
+        <div class="inc-body"><h3>Reporting &amp; Analytics</h3><p>KPI dashboards, dynamic reporting, BI and analytics — no separate licence required.</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="inc-body"><h3>Free Digital Signatures</h3><p>Unlimited e-signatures built in, saving a significant recurring cost. *does not include e-witnessing</p></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="inc-body"><h3>Client Portal</h3><p>Browser-based client portal with secure SMS authentication, dynamic forms, and custom branding — included.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TCO TABLE -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Total Cost of Ownership by Term</h2>
+    </div>
+    <p>The table below illustrates the subscription cost structure across available contract terms. Your specific per-user rate and total figures are confirmed in your proposal.</p>
+    <div class="tco-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Contract Term</th>
+            <th>Monthly Cost</th>
+            <th>Annual Cost</th>
+            <th>Total Over Term</th>
+            <th>Price Guarantee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12 months</td>
+            <td class="num">Rate × users</td>
+            <td class="num">Monthly × 12</td>
+            <td class="num">Monthly × 12</td>
+            <td>2 years from go-live</td>
+          </tr>
+          <tr>
+            <td>24 months</td>
+            <td class="num">Rate × users</td>
+            <td class="num">Monthly × 12</td>
+            <td class="num">Monthly × 24</td>
+            <td>3 years from go-live</td>
+          </tr>
+          <tr class="featured">
+            <td><strong>36 months</strong> &nbsp;<span style="font-size:11px;font-weight:700;color:var(--teal)">★ Most popular</span></td>
+            <td class="num">Rate × users</td>
+            <td class="num">Monthly × 12</td>
+            <td class="num">Monthly × 36</td>
+            <td><strong>5 years from go-live</strong></td>
+          </tr>
+          <tr>
+            <td>48 months</td>
+            <td class="num">Rate × users</td>
+            <td class="num">Monthly × 12</td>
+            <td class="num">Monthly × 48</td>
+            <td>6 years from go-live</td>
+          </tr>
+          <tr>
+            <td>60 months</td>
+            <td class="num">Rate × users</td>
+            <td class="num">Monthly × 12</td>
+            <td class="num">Monthly × 60</td>
+            <td>7 years from go-live</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tco-note">All figures exclude GST (AU) / VAT (UK). Implementation costs are invoiced separately across the transition period and are not part of the recurring subscription. Your specific per-user rate is confirmed in your proposal.</p>
+  </div>
+
+  <!-- REAL-WORLD SAVINGS -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>The Broader Cost Picture</h2>
+    </div>
+    <p>When evaluating Yao against a legacy on-premises system or a fragmented collection of point solutions, the true cost comparison extends well beyond the licence fee. The savings available to a modern law firm moving to Yao are substantial.</p>
+
+    <div class="savings-grid">
+      <div class="saving-card">
+        <div class="saving-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>No On-Premises Infrastructure</h4>
+        <p>Eliminate the capital cost of servers, the ongoing maintenance contracts, and the external IT support fees that come with running an on-premise PMS. Yao is fully cloud-hosted — there is nothing to maintain on-site.</p>
+        <span class="saving-highlight">Servers · Maintenance · IT support</span>
+      </div>
+      <div class="saving-card">
+        <div class="saving-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h4>Built-In e-Signatures</h4>
+        <p>Yao includes unlimited digital signatures as part of the standard subscription. Firms currently paying for a separate e-signature platform can eliminate that cost entirely from day one.</p>
+        <span class="saving-highlight">Third-party signature platform costs</span>
+      </div>
+      <div class="saving-card">
+        <div class="saving-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <h4>One Platform, Not Many</h4>
+        <p>Yao replaces multiple disconnected tools — matter management, billing, trust accounting, CRM, document management, and client portal — with a single integrated system. Fewer subscriptions, fewer integrations to manage, fewer points of failure.</p>
+        <span class="saving-highlight">Multiple point-solution licences</span>
+      </div>
+    </div>
+
+    <div class="productivity">
+      <div class="productivity-stat">
+        <div class="productivity-stat-num">30+</div>
+        <div class="productivity-stat-lbl">minutes saved<br>per user per day</div>
+      </div>
+      <div>
+        <h4>Productivity gains add up to real money</h4>
+        <p>Yao's native cloud architecture means pages load instantly and the system is accessible on any device, anywhere. Unlike legacy desktop PMS systems, there is no waiting for the software to open, no VPN latency, no slow document retrieval. For a firm of 20 users, 30 minutes saved per person per day equates to <strong>over 115 hours of recovered fee-earning capacity per year</strong>. At £200 / hour that can be <strong>£23,000 per fee earner</strong></p>
+        <p>Add automated workflows, no-code document generation, and real-time matter visibility, and the productivity case becomes compelling. The time savings alone often cover a significant portion of the subscription cost.</p> 
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING ETHOS -->
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <h2>Our Pricing Philosophy</h2>
+    </div>
+
+    <div class="pricing-ethos">
+      <div class="pricing-ethos-ql">&ldquo;</div>
+      <div>
+        <blockquote>We asked ourselves one question when we set our licence fee: what would we be comfortable paying for this, as lawyers running a practice? That is the number we charge. Not the maximum the market will bear. Not a figure optimised for our revenue targets. The price we would consider fair value for a product that genuinely changes how we operate — that is what we charge, and that is what we will continue to charge.</blockquote>
+        <cite> Yao Technology &nbsp;·&nbsp; <strong>Built by lawyers, for lawyers</strong></cite>
+      </div>
+    </div>
+
+    <p style="margin-top:24px">This ethos is why the 5-year price guarantee exists. It is why we cap post-guarantee increases to CPI or 5%, whichever is lower. And it is why our subscription includes everything rather than gating functionality behind upsells. We are committed to being a technology partner our industry can trust — and that starts with how we price.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <svg height="28" viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+          <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" id="fsc1"/>
+          <linearGradient x1="15%" y1="65%" x2="85%" y2="1%" id="fscg">
+            <stop stop-color="#00889D" offset="0%"/><stop stop-color="#56BDB9" offset="100%"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(0.379,0.302)">
+          <g transform="translate(71.01,10.474)" fill="#ffffff">
+            <path d="M13.5,36.99 C12.023,37.96 9.971,38.45 7.343,38.45 C6.55,38.45 5.768,38.42 4.994,38.37 C4.219,38.31 3.436,38.25 2.645,38.18 L2.645,31.86 C3.365,31.93 4.103,32 4.859,32.08 C5.615,32.15 6.371,32.17 7.127,32.13 C8.134,32.02 8.883,31.63 9.368,30.94 C9.854,30.26 10.098,29.5 10.098,28.67 L0,0.76 L8.153,0.76 L14.472,19.87 L14.579,19.87 L20.682,0.76 L28.619,0.76 L16.955,32.13 C16.127,34.4 14.976,36.02 13.5,36.99"/>
+            <path d="M47.599,15.012 C47.276,15.301 46.87,15.525 46.384,15.687 C45.898,15.849 45.376,15.984 44.819,16.092 C44.26,16.2 43.675,16.29 43.063,16.363 C42.451,16.435 41.839,16.524 41.227,16.632 C40.651,16.741 40.084,16.884 39.527,17.064 C38.968,17.244 38.482,17.488 38.069,17.793 C37.654,18.099 37.321,18.487 37.07,18.954 C36.817,19.422 36.692,20.016 36.692,20.736 C36.692,21.42 36.817,21.996 37.07,22.464 C37.321,22.932 37.663,23.301 38.095,23.572 C38.528,23.841 39.031,24.031 39.607,24.138 C40.183,24.246 40.777,24.3 41.389,24.3 C42.902,24.3 44.071,24.049 44.899,23.544 C45.727,23.04 46.338,22.437 46.736,21.735 C47.131,21.033 47.374,20.323 47.464,19.602 C47.554,18.882 47.599,18.306 47.599,17.874 L47.599,15.012 Z M29.887,9.342 C29.995,7.542 30.445,6.048 31.238,4.86 C32.029,3.672 33.037,2.719 34.261,1.998 C35.485,1.279 36.862,0.765 38.392,0.459 C39.922,0.154 41.461,0 43.009,0 C44.413,0 45.835,0.1 47.276,0.297 C48.715,0.495 50.03,0.883 51.217,1.458 C52.406,2.034 53.377,2.835 54.133,3.861 C54.889,4.887 55.267,6.246 55.267,7.938 L55.267,22.464 C55.267,23.725 55.339,24.93 55.484,26.082 C55.626,27.235 55.879,28.099 56.24,28.674 L48.463,28.674 C48.319,28.242 48.202,27.802 48.113,27.351 C48.022,26.902 47.958,26.443 47.923,25.974 C46.699,27.235 45.259,28.116 43.603,28.62 C41.947,29.124 40.255,29.376 38.528,29.376 C37.195,29.376 35.953,29.214 34.801,28.89 C33.649,28.566 32.641,28.063 31.778,27.378 C30.913,26.695 30.239,25.83 29.752,24.786 C29.266,23.742 29.023,22.5 29.023,21.06 C29.023,19.477 29.302,18.171 29.861,17.145 C30.418,16.119 31.138,15.301 32.02,14.688 C32.902,14.076 33.911,13.617 35.044,13.311 C36.178,13.006 37.321,12.763 38.473,12.582 C39.625,12.403 40.759,12.258 41.875,12.15 C42.991,12.042 43.981,11.88 44.845,11.664 C45.709,11.449 46.393,11.133 46.897,10.719 C47.401,10.306 47.635,9.702 47.599,8.91 C47.599,8.082 47.464,7.425 47.195,6.939 C46.924,6.453 46.564,6.075 46.115,5.805 C45.663,5.535 45.142,5.356 44.548,5.265 C43.954,5.176 43.315,5.13 42.631,5.13 C41.12,5.13 39.931,5.454 39.068,6.102 C38.203,6.75 37.699,7.83 37.555,9.342 L29.887,9.342 Z"/>
+            <path d="M67.335,18.009 C67.551,19.071 67.92,20.026 68.442,20.871 C68.964,21.717 69.657,22.393 70.522,22.896 C71.385,23.401 72.465,23.652 73.761,23.652 C75.057,23.652 76.146,23.401 77.028,22.896 C77.91,22.393 78.611,21.717 79.134,20.871 C79.655,20.026 80.025,19.071 80.241,18.009 C80.457,16.947 80.565,15.859 80.565,14.742 C80.565,13.626 80.457,12.528 80.241,11.448 C80.025,10.368 79.655,9.414 79.134,8.586 C78.611,7.758 77.91,7.083 77.028,6.561 C76.146,6.039 75.057,5.778 73.761,5.778 C72.465,5.778 71.385,6.039 70.522,6.561 C69.657,7.083 68.964,7.758 68.442,8.586 C67.92,9.414 67.551,10.368 67.335,11.448 C67.119,12.528 67.011,13.626 67.011,14.742 C67.011,15.859 67.119,16.947 67.335,18.009 M60.369,8.667 C61.053,6.85 62.024,5.301 63.285,4.023 C64.545,2.745 66.057,1.755 67.821,1.053 C69.584,0.351 71.564,0 73.761,0 C75.956,0 77.946,0.351 79.728,1.053 C81.51,1.755 83.03,2.745 84.291,4.023 C85.551,5.301 86.522,6.85 87.207,8.667 C87.891,10.486 88.233,12.51 88.233,14.742 C88.233,16.975 87.891,18.99 87.207,20.79 C86.522,22.591 85.551,24.129 84.291,25.407 C83.03,26.686 81.51,27.666 79.728,28.35 C77.946,29.033 75.956,29.376 73.761,29.376 C71.564,29.376 69.584,29.033 67.821,28.35 C66.057,27.666 64.545,26.686 63.285,25.407 C62.024,24.129 61.053,22.591 60.369,20.79 C59.685,18.99 59.343,16.975 59.343,14.742 C59.343,12.51 59.685,10.486 60.369,8.667"/>
+          </g>
+          <mask id="fscm" fill="white"><use xlink:href="#fsc1"/></mask>
+          <path d="M48.007,1.142 L35.125,8.578 C33.579,9.471 31.852,9.918 30.126,9.918 C28.399,9.918 26.673,9.471 25.126,8.578 L12.245,1.142 C10.921,0.376 9.445,0 7.987,0 C5.564,0 3.192,1.04 1.654,3.063 C-1.324,6.98 -0.125,12.475 3.996,14.854 L17.125,22.435 C20.22,24.221 22.126,27.522 22.126,31.094 L22.126,47.132 C22.126,51.392 25.343,55.109 29.594,55.379 C29.77,55.39 29.944,55.395 30.117,55.395 C34.54,55.395 38.126,51.81 38.126,47.387 L38.126,31.094 C38.126,27.522 40.031,24.221 43.126,22.435 L56.256,14.854 C60.376,12.475 61.577,6.98 58.598,3.063 C57.06,1.041 54.688,0 52.264,0 C50.807,0 49.331,0.376 48.007,1.142 M38.126,13.774 L51.007,6.337 C51.388,6.117 51.823,6.001 52.264,6.001 C52.574,6.001 53.346,6.068 53.822,6.695 C54.292,7.312 54.294,7.921 54.213,8.324 C54.146,8.654 53.934,9.267 53.255,9.658 L40.126,17.239 C35.191,20.087 32.126,25.397 32.126,31.094 L32.126,47.387 C32.126,48.494 31.225,49.395 30.117,49.395 C30.07,49.395 30.022,49.394 29.975,49.391 C28.972,49.328 28.126,48.292 28.126,47.132 L28.126,31.094 C28.126,25.397 25.06,20.087 20.126,17.238 L6.996,9.658 C6.318,9.267 6.106,8.654 6.039,8.324 C5.958,7.921 5.96,7.312 6.429,6.695 C6.906,6.068 7.677,6.001 7.987,6.001 C8.429,6.001 8.863,6.117 9.244,6.337 L22.126,13.775 C24.555,15.177 27.322,15.918 30.126,15.918 C32.93,15.918 35.697,15.177 38.126,13.774" fill="url(#fscg)" mask="url(#fscm)"/>
+        </g>
+      </svg>
+      <p class="footer-brand-tagline">The practice management system built by lawyers, for lawyers.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <span><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>01403 334 111 (UK) \ 02421 775 78 (Aus)</span>
+      <a href="mailto:contact@yaotechnology.com"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#09B5B5;fill:none;stroke-width:2;display:inline;margin-right:5px;vertical-align:middle"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contact@yaotechnology.com</a>
+      <a href="https://yaotechnology.com" target="_blank"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#09B5B5;fill:none;stroke-width:2;display:inline;margin-right:5px;vertical-align:middle"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>yaotechnology.com</a>
+    </div>
+    
+  <div class="footer-bottom">
+    <span>© 2026 YAO Technology. All rights reserved.</span>
+    <span>Built by lawyers, for lawyers.</span>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*70);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
